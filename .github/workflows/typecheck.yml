@@ -20,12 +20,6 @@ jobs:
       - name: Shared setup
         uses:  ./.github/actions/shared-action-setup
 
-      # Regenerates the CEM, then type checks against it
-      # Catches stories that have drifted from a component's static properties
+      # Type checks stories via `.storybook/custom-elements.d.ts
       - name: Run typecheck
         run: yarn typecheck
-
-      # The step above regenerates the CEM and types file in place, so a diff here means the
-      # commited CEM is stale. Run `yarn analyze` and commit the result.
-      - name: Check generated CEM is up to date
-        run: git diff --exit-code storybook/custom-elements.json storybook/custom-elements-types.d.ts

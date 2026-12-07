@@ -1,8 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import path, { dirname } from 'path';
+import { defineMain } from '@storybook/web-components-vite/node';
 import { mergeConfig } from 'vite';
 
-export default {
+export default defineMain({
   stories: [
     '../packages/cfpb-design-system/src/elements/**/*.stories.@(js|ts)',
   ],
@@ -15,7 +16,9 @@ export default {
 
   framework: {
     name: getAbsolutePath('@storybook/web-components-vite'),
-    options: {},
+    // Upgrading to Storybook 11 means we no longer need cem-analyzer and wctoolkit
+    // because that functionality is not built in. Docgen now will read component source
+    // using `@tag` JSDoc to build the argTypes, controls, and code panel example
   },
 
   docs: {
@@ -67,7 +70,7 @@ export default {
       },
     });
   },
-};
+});
 
 function getAbsolutePath(value) {
   return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));

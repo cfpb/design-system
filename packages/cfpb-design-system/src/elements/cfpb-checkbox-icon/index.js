@@ -7,7 +7,7 @@ import { CfpbIcon } from '../cfpb-icon';
 const VALID_VALIDATION = ['error', 'warning', 'success'];
 
 /**
- * @element cfpb-checkbox-icon
+ * @tag cfpb-checkbox-icon
  * @property {boolean} borderless - Whether the checkbox has a border or not.
  * @property {boolean} checked - Whether the checkbox is checked or not.
  * @property {boolean} disabled - Whether the checkbox is disabled or not.

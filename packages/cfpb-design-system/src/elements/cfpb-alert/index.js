@@ -5,7 +5,7 @@ import { CfpbIcon } from '../cfpb-icon';
 import { CfpbList } from '../cfpb-list';
 
 /**
- * @element cfpb-alert
+ * @tag cfpb-alert
  * @slot - The main explanation and optional list.
  * @property {string} status - The alert status: error, success, warning, info, loading.
  * @property {string} message - The message heading on an alert.
@@ -16,7 +16,7 @@ export class CfpbAlert extends LitElement {
   `;
 
   static properties = {
-    status: { type: String },
+    status: { type: String, reflect: true },
     message: { type: String },
   };
 

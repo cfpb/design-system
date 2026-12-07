@@ -1,111 +1,88 @@
 /// <reference types="vite/client" />
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { html, type TemplateResult } from 'lit';
-import { keyed } from 'lit/directives/keyed.js';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { CfpbLinkProps } from '../../../../../storybook/custom-elements-types';
+import { html } from 'lit';
+import preview from '../../../../../.storybook/preview';
 import { CfpbLink } from './index.js';
 
 CfpbLink.init();
 
-const { args, argTypes, template } = getStorybookHelpers<CfpbLinkProps>(
-  'cfpb-link',
-  { excludeCategories: ['methods', 'properties'] },
-);
-
-type LinkStoryArgs = CfpbLinkProps & { 'default-slot'?: string };
-
-/**
- * cfpb-link is a slotted `<a>` so link text should go in it. UI control is only text.
- * @param {LinkStoryArgs} args - Story args
- * @returns {TemplateResult} The actual link
- */
-const makeLink = ({ 'default-slot': text, ...args }: LinkStoryArgs) =>
-  html`${keyed(text, template(args, html`<a href="#">${text}</a>`))}`;
-
-const meta: Meta<LinkStoryArgs> = {
+const meta = preview.meta({
   title: 'Web Components/cfpb-link',
   component: 'cfpb-link',
   tags: ['autodocs'],
   args: {
-    ...args,
-    'default-slot': 'Learn more about mortgages',
+    'default-slot': '<a href="#">Learn more about mortgages</a>',
   },
-  argTypes,
-  render: (args) => makeLink(args),
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<LinkStoryArgs>;
-
-export const Default: Story = {};
-
-export const External: Story = {
+export const External = meta.story({
   args: {
     'link-variant': 'external',
-    'default-slot': 'Visit an external site',
+    'default-slot': '<a href="#">Visit an external site</a>',
   },
-};
+});
 
-export const Download: Story = {
+export const Download = meta.story({
   args: {
     'link-variant': 'download',
-    'default-slot': 'Download the report',
+    'default-slot': '<a href="#">Download the report</a>',
   },
-};
+});
 
-export const NavRight: Story = {
+export const NavRight = meta.story({
   args: {
     'link-variant': 'nav-right',
-    'default-slot': 'Next page',
+    'default-slot': '<a href="#">Next page</a>',
   },
-};
+});
 
-export const NavLeft: Story = {
+export const NavLeft = meta.story({
   args: {
     'link-variant': 'nav-left',
-    'default-slot': 'Previous page',
+    'default-slot': '<a href="#">Previous page</a>',
   },
-};
+});
 
-export const InLine: Story = {
+export const InLine = meta.story({
   args: {
     inline: true,
-    'default-slot': 'an inline link',
+    'default-slot': '<a href="#">an inline link</a>',
   },
-  render: (args) => html`
-    <p>
-      Body copy that runs on for a while and contains ${makeLink(args)} in the
-      middle of a sentence.
-    </p>
-  `,
-};
+  decorators: [
+    (story) => html`
+      <p>
+        Body copy that runs on for a while and contains ${story()} in the middle
+        of a sentence.
+      </p>
+    `,
+  ],
+});
 
 // `size=h4` sets the link at h4. `color-theme="dark"` makes the link color black
-export const HeadingSized: Story = {
+export const HeadingSized = meta.story({
   args: {
     size: 'h4',
     'color-theme': 'dark',
     'no-underline': true,
-    'default-slot': 'Paying for college',
+    'default-slot': '<a href="#">Paying for college</a>',
   },
-};
+});
 
 // Adjacent links use top border. Below tablet break points each one stacks. In a cfpb-list the list drops
 // the top border of every link except the first.
-export const AdjacentLinks: Story = {
+export const AdjacentLinks = meta.story({
   render: () => html`
     <cfpb-link><a href="#">Mortgages</a></cfpb-link>
     <cfpb-link><a href="#">Credit cards</a></cfpb-link>
     <cfpb-link><a href="#">Student loads</a></cfpb-link>
   `,
-};
+});
 
 // Set by hand on the first link of a stack where there is no other links
-export const NoTopBorder: Story = {
+export const NoTopBorder = meta.story({
   args: {
     'no-top-border': true,
-    'default-slot': 'Mortgages',
+    'default-slot': '<a href="#">Mortgages</a>',
   },
-};
+});

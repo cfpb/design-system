@@ -6,7 +6,7 @@ import { CfpbIcon } from '../cfpb-icon';
 /**
  * This component represents a piece of text accompanied by an icon,
  * which may or may not have a divider.
- * @element cfpb-icon-text
+ * @tag cfpb-icon-text
  * @slot - The main content for the text and icon.
  * @property {boolean} disabled - Apply disabled styles or not.
  * @property {string} iconLeft - The name of the icon on the left.

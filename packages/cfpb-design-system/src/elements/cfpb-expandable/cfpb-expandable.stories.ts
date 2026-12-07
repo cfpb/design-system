@@ -1,53 +1,26 @@
 /// <reference types="vite/client" />
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { html, nothing } from 'lit';
-import { keyed } from 'lit/directives/keyed.js';
+import type { StoryContext } from '@storybook/web-components-vite';
 import { userEvent, expect } from 'storybook/test';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import type { CfpbExpandableProps } from '../../../../../storybook/custom-elements-types';
+import preview from '../../../../../.storybook/preview';
 import { CfpbExpandable } from './index.js';
 
 CfpbExpandable.init();
 
-const { args, argTypes, template } = getStorybookHelpers<CfpbExpandableProps>(
-  'cfpb-expandable',
-  { excludeCategories: ['methods', 'properties'] },
-);
-
-type ExpandableStoryArgs = CfpbExpandableProps & {
-  'header-slot'?: string;
-  'content-slot'?: string;
-};
-
-const meta: Meta<ExpandableStoryArgs> = {
+// The `open` attr is the `isExpanded` prop. Provide its type.
+const meta = preview.type<{ args: { open?: boolean } }>().meta({
   title: 'Web Components/cfpb-expandable',
   component: 'cfpb-expandable',
   tags: ['autodocs'],
+  // Storbook uses `slot="header"` and `slot="content"` in each arg.
+  // The header is in `<h3>` and the content `<p>`. Contents edits will measure
+  // height on change from scratch.
   args: {
-    ...args,
-    'header-slot': 'Section header',
-    'content-slot': 'Expandable section content',
+    'header-slot': '<h3>Section header</h3>',
+    'content-slot': '<p>Expandable section content</p>',
   },
-  argTypes,
-  // The header is in an `h3` and the content is in a `p`
-  // and the controls only have the text. Use keyed from Lit so
-  // content edits update and measure height only once.
-  render: ({ 'header-slot': header, 'content-slot': content, ...args }) =>
-    html`${keyed(
-      content,
-      template(
-        args,
-        html`${header ? html`<h3 slot="header">${header}</h3>` : nothing}
-        ${content ? html`<p slot="content">${content}</p>` : nothing}`,
-      ),
-    )} `,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ExpandableStoryArgs>;
-
-type PlayContext = Parameters<NonNullable<Story['play']>>[0];
+type PlayContext = StoryContext<{ open?: boolean }>;
 type Step = [name: string, run: () => Promise<void>];
 type Parts = {
   expandable: CfpbExpandable;
@@ -184,7 +157,7 @@ async function startSteps({ abortSignal, step }: PlayContext, steps: Step[]) {
   }
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: { open: false },
   play: async (context) => {
     const parts = getParts(context);
@@ -213,9 +186,9 @@ export const Default: Story = {
       ],
     ]);
   },
-};
+});
 
-export const Expanded: Story = {
+export const Expanded = meta.story({
   args: { open: true },
   play: async (context) => {
     const parts = getParts(context);
@@ -244,4 +217,4 @@ export const Expanded: Story = {
       ],
     ]);
   },
-};
+});

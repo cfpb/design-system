@@ -1,30 +1,19 @@
 /// <reference types="vite/client" />
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import type { CfpbButtonProps } from '../../../../../storybook/custom-elements-types';
+import preview from '../../../../../.storybook/preview';
 import { CfpbButton } from './index.js';
 import { iconControl } from '../../../../../.storybook/plugins/story-helpers';
 
 CfpbButton.init();
 
-const { args, argTypes, template } = getStorybookHelpers<CfpbButtonProps>(
-  'cfpb-button',
-  { excludeCategories: ['methods', 'properties'] },
-);
-
-type ButtonStoryArgs = CfpbButtonProps & { 'default-slot'?: string };
-
-const meta: Meta<ButtonStoryArgs> = {
+const meta = preview.meta({
   title: 'Web Components/cfpb-button',
   component: 'cfpb-button',
   tags: ['autodocs'],
   args: {
-    ...args,
     variant: 'primary',
     'default-slot': 'Button label',
   },
   argTypes: {
-    ...argTypes,
     variant: {
       control: 'select',
       options: ['primary', 'secondary', 'warning'],
@@ -32,43 +21,38 @@ const meta: Meta<ButtonStoryArgs> = {
     'icon-left': iconControl(),
     'icon-right': iconControl(),
   },
-  render: (args) => template(args),
-};
+});
 
-export default meta;
+export const Primary = meta.story();
 
-type Story = StoryObj<ButtonStoryArgs>;
-
-export const Primary: Story = {};
-
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: { variant: 'secondary' },
-};
+});
 
-export const Warning: Story = {
+export const Warning = meta.story({
   args: { variant: 'warning' },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
-};
+});
 
-export const AsLink: Story = {
+export const AsLink = meta.story({
   args: {
     href: '#',
     'style-as-link': true,
   },
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
     'icon-right': 'download',
   },
-};
+});
 
-export const WithSpinningIcon: Story = {
+export const WithSpinningIcon = meta.story({
   args: {
     'icon-left': 'update',
     'icon-left-spin': true,
   },
-};
+});

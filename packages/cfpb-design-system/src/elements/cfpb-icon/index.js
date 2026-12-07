@@ -3,7 +3,7 @@ import { defineComponent, getSharedConfig } from '../utilities/shared-config';
 import styles from './styles.component.css?inline';
 
 /**
- * @element cfpb-icon
+ * @tag cfpb-icon
  * @property {string} name - The name of the icon, based off the SVG filename.
  * @property {boolean} spin - Whether the icon spins, for loading and in progress states.
  */
@@ -14,7 +14,7 @@ export class CfpbIcon extends LitElement {
 
   static properties = {
     name: { type: String },
-    spin: { type: Boolean, attribute: true },
+    spin: { type: Boolean, attribute: true, reflect: true },
   };
 
   render() {

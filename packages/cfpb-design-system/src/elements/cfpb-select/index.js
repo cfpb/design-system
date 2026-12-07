@@ -15,7 +15,7 @@ import { MultipleSelectEventProxy } from './multiple-select-event-proxy.js';
 
 /**
  *
- * @element cfpb-select
+ * @tag cfpb-select
  * @slot - The main content for the select.
  * @property {boolean} multiple - Whether the select supports multiple or not.
  * @property {boolean} isExpanded - Whether the select is expanded or not.

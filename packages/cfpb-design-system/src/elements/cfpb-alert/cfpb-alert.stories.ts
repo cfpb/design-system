@@ -1,8 +1,5 @@
 /// <reference types="vite/client" />
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { html, nothing, type TemplateResult } from 'lit';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import type { CfpbAlertProps } from '../../../../../storybook/custom-elements-types';
+import preview from '../../../../../.storybook/preview';
 import { CfpbAlert } from './index.js';
 import { CfpbLink } from '../cfpb-link/index.js';
 import { CfpbList } from '../cfpb-list/index.js';
@@ -21,74 +18,38 @@ const statusIcons = {
   loading: 'update',
 };
 
-const { args, argTypes, template } = getStorybookHelpers<CfpbAlertProps>(
-  'cfpb-alert',
-  { excludeCategories: ['methods', 'properties'] },
-);
-
-type AlertStoryArgs = CfpbAlertProps & { 'default-slot'?: string };
-
-/**
- * Explanation is in a `<span>`. Slot content stays in the light DOM
- * and the control only has text in Storybook.
- * @param {AlertStoryArgs} args - The alert story args.
- * @param {TemplateResult} [extra] - Slotted markup after the explanation
- * @returns {TemplateResult} The alert.
- */
-const renderAlert = (
-  { 'default-slot': explanation, ...args }: AlertStoryArgs,
-  extra?: TemplateResult,
-) =>
-  template(
-    args,
-    html`${explanation ? html`<span>${explanation}</span>` : nothing}${extra}`,
-  );
-
-const meta: Meta<AlertStoryArgs> = {
+const meta = preview.meta({
   title: 'Web Components/cfpb-alert',
   component: 'cfpb-alert',
   tags: ['autodocs'],
   args: {
-    ...args,
     status: 'info',
     message: 'Information alert',
-    /**
-     * A span is used instead of a `<p>` because slotted
-     * content stays in the light DOM. This matches the examples on the Docs page.
-     */
-    'default-slot': 'You can also add an explanation to the alert.',
+    // Use `<span>` instead of `<p>` because slotted content stays in light DOM. And `<span>` gives the correct spacing.
+    'default-slot':
+      '<span>You can also add an explanation to the alert.</span>',
   },
   argTypes: {
-    ...argTypes,
     status: {
       control: 'select',
       options: Object.keys(statusIcons),
     },
   },
-  render: (args) => renderAlert(args),
-};
+});
 
-export default meta;
+export const Information = meta.story();
 
-type Story = StoryObj<AlertStoryArgs>;
-
-export const Information: Story = {};
-
-export const MessageOnly: Story = {
+export const MessageOnly = meta.story({
   args: {
     message: 'Message only',
     'default-slot': '',
   },
-};
+});
 
-export const WithLinks: Story = {
+export const WithLinks = meta.story({
   args: {
-    'default-slot': 'This is the explanation of the alert.',
-  },
-  render: (args) =>
-    renderAlert(
-      args,
-      html`<cfpb-list gap="compact">
+    'default-slot': `<span>This is the explanation of the alert.</span>
+ <cfpb-list gap="compact">
         <cfpb-link link-variant="nav-right">
           <a href="#"> This is a link below the explanation</a>
         </cfpb-link>
@@ -96,37 +57,41 @@ export const WithLinks: Story = {
           <a href="#"> This is an external link</a>
         </cfpb-link>
       </cfpb-list> `,
-    ),
-};
+  },
+});
 
-export const Success: Story = {
+export const Success = meta.story({
   args: {
     status: 'success',
     message: '11 results',
-    'default-slot': 'This is an optional explanation of the success message.',
+    'default-slot':
+      '<span>This is an optional explanation of the success message.</span>',
   },
-};
+});
 
-export const Warning: Story = {
+export const Warning = meta.story({
   args: {
     status: 'warning',
     message: 'No results found',
-    'default-slot': 'This is an optional explanation of the warning.',
+    'default-slot':
+      '<span>This is an optional explanation of the warning.</span>',
   },
-};
+});
 
-export const Error: Story = {
+export const Error = meta.story({
   args: {
     status: 'error',
     message: 'There was a problem with your submission',
-    'default-slot': 'This is an optional explanation of the error.',
+    'default-slot':
+      '<span>This is an optional explanation of the error.</span>',
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
     status: 'loading',
     message: 'Loading results',
-    'default-slot': 'This is an optional explanation of the loading state.',
+    'default-slot':
+      '<span>This is an optional explanation of the loading state.</span>',
   },
-};
+});

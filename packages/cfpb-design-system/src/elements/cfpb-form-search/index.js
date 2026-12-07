@@ -8,7 +8,7 @@ import { CfpbListbox } from '../cfpb-listbox';
 import { CfpbFormAlert } from '../cfpb-form-alert';
 
 /**
- * @element cfpb-form-search
+ * @tag cfpb-form-search
  * @slot - Slot for list of autocomplete items.
  * @property {boolean} disabled - Whether the choice is disabled or not.
  * @property {string} validation - Validation style: error, warning, success.

@@ -36,13 +36,12 @@
     "serve-decap": "npx decap-server@3.11.0",
     "start": "yarn build-storybook --output-dir docs/_site/design-system/web-components && concurrently --kill-others \"yarn serve-decap\" \"yarn serve-jekyll\" \"yarn build-docs-watch\"",
     "test": "vitest run",
-    "typecheck": "yarn analyze && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "playwright": "./scripts/playwright.sh",
     "changelog": "./scripts/changelog.sh",
     "tokens": "style-dictionary build --config ./style-dictionary.config.js && yarn lint \"packages/cfpb-design-system/src/elements/**/*.css\"",
-    "storybook": "yarn analyze && storybook dev -p 6006",
-    "build-storybook": "yarn analyze && storybook build",
-    "analyze": "cem analyze && prettier --write storybook/custom-elements-types.d.ts storybook/custom-elements.json"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "browserslist": "> 0.2% in @cfpb/browserslist-config stats",
   "dependencies": {
@@ -61,20 +60,17 @@
   "devDependencies": {
     "@cfpb/browserslist-config": "0.0.7",
     "@csstools/postcss-sass": "5.1.1",
-    "@custom-elements-manifest/analyzer": "0.11.0",
     "@eslint/js": "10.0.1",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.2",
-    "@storybook/addon-a11y": "10.6.10",
-    "@storybook/addon-docs": "10.6.10",
-    "@storybook/addon-vitest": "10.6.10",
-    "@storybook/web-components-vite": "10.6.10",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-vitest": "11.0.2",
+    "@storybook/web-components-vite": "11.0.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/user-event": "14.6.14",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
-    "@wc-toolkit/jsx-types": "1.8.5",
-    "@wc-toolkit/storybook-helpers": "10.7.7",
     "autoprefixer": "10.7.1",
     "concurrently": "10.1.0",
     "eslint": "10.16.0",
@@ -86,7 +82,7 @@
     "eslint-plugin-lit": "2.4.0",
     "eslint-plugin-playwright": "2.12.2",
     "eslint-plugin-react": "7.37.5",
-    "eslint-plugin-storybook": "10.6.10",
+    "eslint-plugin-storybook": "11.0.2",
     "eslint-plugin-vitest-globals": "1.6.1",
     "eslint-plugin-wc": "3.1.1",
     "git-cliff": "2.14.2",
@@ -99,7 +95,7 @@
     "prop-types": "15.8.1",
     "release-it": "21.2.0",
     "sass": "1.108.2",
-    "storybook": "10.6.10",
+    "storybook": "11.0.2",
     "style-dictionary": "5.8.0",
     "stylelint": "18.2.0",
     "stylelint-config-standard-scss": "18.0.0",
@@ -137,6 +133,5 @@
     "tar": "^8.0.2"
   },
   "type": "module",
-  "packageManager": "yarn@4.18.0",
-  "customElements": "storybook/custom-elements.json"
+  "packageManager": "yarn@4.18.0"
 }

@@ -1,36 +1,25 @@
 /// <reference types="vite/client" />
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import type { CfpbTaglineProps } from '../../../../../storybook/custom-elements-types';
+import preview from '../../../../../.storybook/preview';
 import { CfpbTagline } from './index.js';
 
 CfpbTagline.init();
 
-const { args, argTypes, template } = getStorybookHelpers<CfpbTaglineProps>(
-  'cfpb-tagline',
-  { excludeCategories: ['methods', 'properties'] },
-);
-
-type TagLineStoryArgs = CfpbTaglineProps & { 'default-slot'?: string };
-
-const meta: Meta<TagLineStoryArgs> = {
+// The `isLarge` prop's attribute is `islarge`. The UI row uses that name. Type it.
+const meta = preview.type<{ args: { islarge?: boolean } }>().meta({
   title: 'Web Components/cfpb-tagline',
   component: 'cfpb-tagline',
   tags: ['autodocs'],
   args: {
-    ...args,
     'default-slot': 'An official website of the United States government.',
+    islarge: false,
   },
-  argTypes,
-  render: (args) => template(args),
-};
+  argTypes: {
+    islarge: { control: 'boolean' },
+  },
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<TagLineStoryArgs>;
-
-export const Default: Story = {};
-
-export const Large: Story = {
+export const Large = meta.story({
   args: { islarge: true },
-};
+});

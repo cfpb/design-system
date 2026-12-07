@@ -1,41 +1,25 @@
 /// <reference types='vite/client' />
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { html } from 'lit';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { CfpbListItemProps } from '../../../../../storybook/custom-elements-types';
+import preview from '../../../../../.storybook/preview';
 import { CfpbListItem } from './index.js';
+import { CfpbLink } from '../cfpb-link/index.js';
 
 CfpbListItem.init();
+CfpbLink.init();
 
-const { args, argTypes, template } = getStorybookHelpers<CfpbListItemProps>(
-  'cfpb-list-item',
-  { excludeCategories: ['methods', 'properties'] },
-);
-
-type ListItemStoryArgs = CfpbListItemProps & { 'default-slot'?: string };
-
-const meta: Meta<ListItemStoryArgs> = {
+const meta = preview.meta({
   title: 'Web Components/cfpb-list-item',
   component: 'cfpb-list-item',
   tags: ['autodocs'],
   args: {
-    ...args,
     'default-slot': 'List item content',
   },
-  argTypes,
-  render: (args) => template(args),
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<ListItemStoryArgs>;
-
-export const Default: Story = {};
-
-export const WithMarkup: Story = {
+export const WithMarkup = meta.story({
   args: {
-    'default-slot': 'A link inside a list item',
+    'default-slot':
+      '<cfpb-link><a href="#">A link inside a list item</a></cfpb-link>',
   },
-  render: ({ 'default-slot': text, ...args }) =>
-    template(args, html`<a href="#">${text}</a>`),
-};
+});

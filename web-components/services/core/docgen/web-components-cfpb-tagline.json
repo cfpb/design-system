@@ -1,0 +1,109 @@
+{
+  "components": {
+    "web-components-cfpb-tagline": {
+      "id": "web-components-cfpb-tagline",
+      "name": "cfpb-tagline",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-tagline/cfpb-tagline.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The main content for the tagline.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "isLarge": {
+          "name": "isLarge",
+          "description": "Whether to use the larger tagline appearance.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "islarge": {
+          "name": "islarge",
+          "description": "Whether to use the larger tagline appearance.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbTaglineAttributes = {\n  /** Whether to use the larger tagline appearance. */\n  islarge?: boolean = false; // property: isLarge\n}\n```\n\n## Slots\n\n- default: The main content for the tagline.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-tagline/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbTagline",
+          "tagName": "cfpb-tagline",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isLarge",
+              "description": "Whether to use the larger tagline appearance.",
+              "default": "false",
+              "attribute": "islarge",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "islarge",
+              "description": "Whether to use the larger tagline appearance.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isLarge"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The main content for the tagline."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

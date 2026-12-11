@@ -1,0 +1,313 @@
+{
+  "components": {
+    "web-components-cfpb-checkbox-icon": {
+      "id": "web-components-cfpb-checkbox-icon",
+      "name": "cfpb-checkbox-icon",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-checkbox-icon/cfpb-checkbox-icon.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "blur-method": {
+          "name": "blur",
+          "description": "Parent calls this when input loses focus.\nRemove `:focus`",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "description": "Parent calls this when its input gets focus. Does nothing when disabled.\nShows `:focus` but isn't actually moving focus.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "mouseleave-method": {
+          "name": "mouseleave",
+          "description": "The parent calls this when the cursor leaves.\nRemoves `:hover`.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "mouseover-method": {
+          "name": "mouseover",
+          "description": "The parent calls this when cursor enters it.\nIf disabled, does nothing. Otherwise shows `:hover`",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "borderless": {
+          "name": "borderless",
+          "description": "Whether the checkbox has a border or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "Whether the checkbox is checked or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the checkbox is disabled or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "validation": {
+          "name": "validation",
+          "description": "Validation style: error, warning, success.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbCheckboxIconAttributes = {\n  /** Whether the checkbox has a border or not. */\n  borderless?: boolean = false;\n  /** Whether the checkbox is checked or not. */\n  checked?: boolean = false;\n  /** Whether the checkbox is disabled or not. */\n  disabled?: boolean = false;\n  /** Validation style: error, warning, success. */\n  validation?: string = '';\n}\n```\n\n## Methods\n\n```\nexport type CfpbCheckboxIconMethods = {\n  /**\n   * Parent calls this when input loses focus.\n   * Remove `:focus`\n   */\n  blur(): void;\n  /**\n   * Parent calls this when its input gets focus. Does nothing when disabled.\n   * Shows `:focus` but isn't actually moving focus.\n   */\n  focus(): void;\n  /**\n   * The parent calls this when the cursor leaves.\n   * Removes `:hover`.\n   */\n  mouseleave(): void;\n  /**\n   * The parent calls this when cursor enters it.\n   * If disabled, does nothing. Otherwise shows `:hover`\n   */\n  mouseover(): void;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-checkbox-icon/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbCheckboxIcon",
+          "tagName": "cfpb-checkbox-icon",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "method",
+              "name": "#computeClassString",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#focus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hover",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#validValidation",
+              "description": "Ensure the validation value is valid, and fall back to a default if not.",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "description": "Parent calls this when input loses focus.\nRemove `:focus`",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "borderless",
+              "description": "Whether the checkbox has a border or not.",
+              "default": "false",
+              "attribute": "borderless",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "description": "Whether the checkbox is checked or not.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "description": "Whether the checkbox is disabled or not.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "description": "Parent calls this when its input gets focus. Does nothing when disabled.\nShows `:focus` but isn't actually moving focus.",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "mouseleave",
+              "description": "The parent calls this when the cursor leaves.\nRemoves `:hover`.",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "mouseover",
+              "description": "The parent calls this when cursor enters it.\nIf disabled, does nothing. Otherwise shows `:hover`",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validation",
+              "description": "Validation style: error, warning, success.",
+              "default": "''",
+              "attribute": "validation",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "borderless",
+              "description": "Whether the checkbox has a border or not.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "borderless"
+            },
+            {
+              "name": "checked",
+              "description": "Whether the checkbox is checked or not.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "description": "Whether the checkbox is disabled or not.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "validation",
+              "description": "Validation style: error, warning, success.",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "validation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

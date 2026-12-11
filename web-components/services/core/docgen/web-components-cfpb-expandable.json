@@ -1,0 +1,223 @@
+{
+  "components": {
+    "web-components-cfpb-expandable": {
+      "id": "web-components-cfpb-expandable",
+      "name": "cfpb-expandable",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-expandable/cfpb-expandable.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "collapsebegin-event": {
+          "name": "collapsebegin",
+          "description": "The expandables started collapsing.",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "collapseend-event": {
+          "name": "collapseend",
+          "description": "The expandables finished collapsing.",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "expandbegin-event": {
+          "name": "expandbegin",
+          "description": "The expandable started expanding.",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "expandend-event": {
+          "name": "expandend",
+          "description": "The expandable finshed expanding.",
+          "type": {
+            "name": "other",
+            "value": "Event"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Event"
+            },
+            "category": "events"
+          }
+        },
+        "content-slot": {
+          "name": "content",
+          "description": "The content within the expandable.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "header-slot": {
+          "name": "header",
+          "description": "The header content for the expandable.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "isExpanded": {
+          "name": "isExpanded",
+          "description": "Whether the expandable is expanded or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the expandable is expanded or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbExpandableAttributes = {\n  /** Whether the expandable is expanded or not. */\n  open?: boolean = false; // property: isExpanded\n}\n```\n\n## Events\n\n```\nexport type CfpbExpandableEvents = {\n  /** The expandables started collapsing. */\n  collapsebegin: Event;\n  /** The expandables finished collapsing. */\n  collapseend: Event;\n  /** The expandable started expanding. */\n  expandbegin: Event;\n  /** The expandable finshed expanding. */\n  expandend: Event;\n}\n```\n\n## Slots\n\n- content: The content within the expandable.\n- header: The header content for the expandable.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-expandable/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbExpandable",
+          "tagName": "cfpb-expandable",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "#flyoutMenu",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#transition",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isExpanded",
+              "description": "Whether the expandable is expanded or not.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "description": "Whether the expandable is expanded or not.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isExpanded"
+            }
+          ],
+          "events": [
+            {
+              "name": "collapsebegin",
+              "description": "The expandables started collapsing.",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "collapseend",
+              "description": "The expandables finished collapsing.",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "expandbegin",
+              "description": "The expandable started expanding.",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "expandend",
+              "description": "The expandable finshed expanding.",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "content",
+              "description": "The content within the expandable."
+            },
+            {
+              "name": "header",
+              "description": "The header content for the expandable."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "components": {
+    "web-components-cfpb-alert": {
+      "id": "web-components-cfpb-alert",
+      "name": "cfpb-alert",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-alert/cfpb-alert.stories.ts",
+      "stories": {
+        "web-components-cfpb-alert--information": {
+          "id": "web-components-cfpb-alert--information",
+          "name": "Information",
+          "snippet": "<cfpb-alert status=\"info\" message=\"Information alert\">\n  <span>You can also add an explanation to the alert.</span>\n</cfpb-alert>",
+          "template": [
+            "<cfpb-alert",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "mode": "field",
+              "text": " status=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "mode": "field",
+              "text": " message=\"Information alert\"",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <span>You can also add an explanation to the alert.</span>",
+              "space": "\n  "
+            },
+            "\n</cfpb-alert>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "icon",
+                  "name": "icon",
+                  "tag": "cfpb-alert"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-alert--message-only": {
+          "id": "web-components-cfpb-alert--message-only",
+          "name": "Message Only",
+          "snippet": "<cfpb-alert status=\"info\" message=\"Message only\"></cfpb-alert>",
+          "template": [
+            "<cfpb-alert",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "mode": "field",
+              "text": " status=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "mode": "field",
+              "text": " message=\"Message only\"",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</cfpb-alert>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "icon",
+                  "name": "icon",
+                  "tag": "cfpb-alert"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-alert--with-links": {
+          "id": "web-components-cfpb-alert--with-links",
+          "name": "With Links",
+          "snippet": "<cfpb-alert status=\"info\" message=\"Information alert\">\n  <span>This is the explanation of the alert.</span>\n  <cfpb-list gap=\"compact\">\n    <cfpb-link link-variant=\"nav-right\">\n      <a href=\"#\">This is a link below the explanation</a>\n    </cfpb-link>\n    <cfpb-link link-variant=\"external\">\n      <a href=\"#\">This is an external link</a>\n    </cfpb-link>\n  </cfpb-list>\n</cfpb-alert>",
+          "template": [
+            "<cfpb-alert",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "mode": "field",
+              "text": " status=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "mode": "field",
+              "text": " message=\"Information alert\"",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <span>This is the explanation of the alert.</span>\n  <cfpb-list gap=\"compact\">\n    <cfpb-link link-variant=\"nav-right\">\n      <a href=\"#\">This is a link below the explanation</a>\n    </cfpb-link>\n    <cfpb-link link-variant=\"external\">\n      <a href=\"#\">This is an external link</a>\n    </cfpb-link>\n  </cfpb-list>",
+              "space": "\n  "
+            },
+            "\n</cfpb-alert>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "icon",
+                  "name": "icon",
+                  "tag": "cfpb-alert"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-alert--success": {
+          "id": "web-components-cfpb-alert--success",
+          "name": "Success",
+          "snippet": "<cfpb-alert status=\"success\" message=\"11 results\">\n  <span>This is an optional explanation of the success message.</span>\n</cfpb-alert>",
+          "template": [
+            "<cfpb-alert",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "mode": "field",
+              "text": " status=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "mode": "field",
+              "text": " message=\"11 results\"",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <span>This is an optional explanation of the success message.</span>",
+              "space": "\n  "
+            },
+            "\n</cfpb-alert>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "icon",
+                  "name": "icon",
+                  "tag": "cfpb-alert"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-alert--warning": {
+          "id": "web-components-cfpb-alert--warning",
+          "name": "Warning",
+          "snippet": "<cfpb-alert status=\"warning\" message=\"No results found\">\n  <span>This is an optional explanation of the warning.</span>\n</cfpb-alert>",
+          "template": [
+            "<cfpb-alert",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "mode": "field",
+              "text": " status=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "mode": "field",
+              "text": " message=\"No results found\"",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <span>This is an optional explanation of the warning.</span>",
+              "space": "\n  "
+            },
+            "\n</cfpb-alert>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "icon",
+                  "name": "icon",
+                  "tag": "cfpb-alert"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-alert--error": {
+          "id": "web-components-cfpb-alert--error",
+          "name": "Error",
+          "snippet": "<cfpb-alert status=\"error\" message=\"There was a problem with your submission\">\n  <span>This is an optional explanation of the error.</span>\n</cfpb-alert>",
+          "template": [
+            "<cfpb-alert",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "mode": "field",
+              "text": " status=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "mode": "field",
+              "text": " message=\"There was a problem with your submission\"",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <span>This is an optional explanation of the error.</span>",
+              "space": "\n  "
+            },
+            "\n</cfpb-alert>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "icon",
+                  "name": "icon",
+                  "tag": "cfpb-alert"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-alert--loading": {
+          "id": "web-components-cfpb-alert--loading",
+          "name": "Loading",
+          "snippet": "<cfpb-alert status=\"loading\" message=\"Loading results\">\n  <span>This is an optional explanation of the loading state.</span>\n</cfpb-alert>",
+          "template": [
+            "<cfpb-alert",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "mode": "field",
+              "text": " status=\"loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "mode": "field",
+              "text": " message=\"Loading results\"",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <span>This is an optional explanation of the loading state.</span>",
+              "space": "\n  "
+            },
+            "\n</cfpb-alert>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "icon",
+                  "name": "icon",
+                  "tag": "cfpb-alert"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

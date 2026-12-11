@@ -1,0 +1,151 @@
+{
+  "components": {
+    "web-components-cfpb-label": {
+      "id": "web-components-cfpb-label",
+      "name": "cfpb-label",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-label/cfpb-label.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "helper-slot": {
+          "name": "helper",
+          "description": "The content for the label helper text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "label-slot": {
+          "name": "label",
+          "description": "The content for the label text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "block": {
+          "name": "block",
+          "description": "Whether this has block or inline helper text.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "for": {
+          "name": "for",
+          "description": "Associate the label with an ID elsewhere.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbLabelAttributes = {\n  /** Whether this has block or inline helper text. */\n  block?: boolean = false;\n  /** Associate the label with an ID elsewhere. */\n  for?: string = '';\n}\n```\n\n## Slots\n\n- helper: The content for the label helper text.\n- label: The content for the label text.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-label/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbLabel",
+          "tagName": "cfpb-label",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "#helperClass",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "block",
+              "description": "Whether this has block or inline helper text.",
+              "default": "false",
+              "attribute": "block",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "for",
+              "description": "Associate the label with an ID elsewhere.",
+              "default": "''",
+              "attribute": "for",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "block",
+              "description": "Whether this has block or inline helper text.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "block"
+            },
+            {
+              "name": "for",
+              "description": "Associate the label with an ID elsewhere.",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "for"
+            }
+          ],
+          "slots": [
+            {
+              "name": "helper",
+              "description": "The content for the label helper text."
+            },
+            {
+              "name": "label",
+              "description": "The content for the label text."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

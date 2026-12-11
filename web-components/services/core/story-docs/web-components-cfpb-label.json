@@ -1,0 +1,164 @@
+{
+  "components": {
+    "web-components-cfpb-label": {
+      "id": "web-components-cfpb-label",
+      "name": "cfpb-label",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-label/cfpb-label.stories.ts",
+      "stories": {
+        "web-components-cfpb-label--default": {
+          "id": "web-components-cfpb-label--default",
+          "name": "Default",
+          "snippet": "<cfpb-label>\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>",
+          "template": [
+            "<cfpb-label",
+            {
+              "kind": "attr",
+              "arg": "block",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "for",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "label-slot",
+              "name": "label",
+              "text": "\n  <div slot=\"label\">Email address</div>",
+              "space": "\n  "
+            },
+            {
+              "kind": "slot",
+              "arg": "helper-slot",
+              "name": "helper",
+              "text": "\n  <div slot=\"helper\">We will only use this to reply to you.</div>",
+              "space": "\n  "
+            },
+            "\n</cfpb-label>"
+          ]
+        },
+        "web-components-cfpb-label--block-helper": {
+          "id": "web-components-cfpb-label--block-helper",
+          "name": "Block Helper",
+          "snippet": "<cfpb-label block>\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>",
+          "template": [
+            "<cfpb-label",
+            {
+              "kind": "attr",
+              "arg": "block",
+              "mode": "field",
+              "text": " block",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "for",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "label-slot",
+              "name": "label",
+              "text": "\n  <div slot=\"label\">Email address</div>",
+              "space": "\n  "
+            },
+            {
+              "kind": "slot",
+              "arg": "helper-slot",
+              "name": "helper",
+              "text": "\n  <div slot=\"helper\">We will only use this to reply to you.</div>",
+              "space": "\n  "
+            },
+            "\n</cfpb-label>"
+          ]
+        },
+        "web-components-cfpb-label--label-only": {
+          "id": "web-components-cfpb-label--label-only",
+          "name": "Label Only",
+          "snippet": "<cfpb-label>\n  <div slot=\"label\">Email address</div>\n</cfpb-label>",
+          "template": [
+            "<cfpb-label",
+            {
+              "kind": "attr",
+              "arg": "block",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "for",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "label-slot",
+              "name": "label",
+              "text": "\n  <div slot=\"label\">Email address</div>",
+              "space": "\n  "
+            },
+            {
+              "kind": "slot",
+              "arg": "helper-slot",
+              "name": "helper",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n</cfpb-label>"
+          ]
+        },
+        "web-components-cfpb-label--for-a-control": {
+          "id": "web-components-cfpb-label--for-a-control",
+          "name": "For A Control",
+          "snippet": "<cfpb-label for=\"email-input\">\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>",
+          "template": [
+            "<cfpb-label",
+            {
+              "kind": "attr",
+              "arg": "for",
+              "mode": "field",
+              "text": " for=\"email-input\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "block",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "label-slot",
+              "name": "label",
+              "text": "\n  <div slot=\"label\">Email address</div>",
+              "space": "\n  "
+            },
+            {
+              "kind": "slot",
+              "arg": "helper-slot",
+              "name": "helper",
+              "text": "\n  <div slot=\"helper\">We will only use this to reply to you.</div>",
+              "space": "\n  "
+            },
+            "\n</cfpb-label>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

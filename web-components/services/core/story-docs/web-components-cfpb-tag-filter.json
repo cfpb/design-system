@@ -1,0 +1,42 @@
+{
+  "components": {
+    "web-components-cfpb-tag-filter": {
+      "id": "web-components-cfpb-tag-filter",
+      "name": "cfpb-tag-filter",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-tag-filter/cfpb-tag-filter.stories.ts",
+      "stories": {
+        "web-components-cfpb-tag-filter--default": {
+          "id": "web-components-cfpb-tag-filter--default",
+          "name": "Default",
+          "snippet": "<cfpb-tag-filter>Tag label</cfpb-tag-filter>\n<script>\n  {\n    const host = document.currentScript.previousElementSibling;\n    host.addEventListener('item-click', () => {});\n  }\n</script>",
+          "template": [
+            "<cfpb-tag-filter",
+            {
+              "kind": "attr",
+              "arg": "for",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "Tag label"
+            },
+            "</cfpb-tag-filter>\n<script>\n  {\n    const host = document.currentScript.previousElementSibling;\n    host.addEventListener('item-click', () => {});\n  }\n</script>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

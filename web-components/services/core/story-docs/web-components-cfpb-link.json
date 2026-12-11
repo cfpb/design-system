@@ -1,0 +1,629 @@
+{
+  "components": {
+    "web-components-cfpb-link": {
+      "id": "web-components-cfpb-link",
+      "name": "cfpb-link",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-link/cfpb-link.stories.ts",
+      "stories": {
+        "web-components-cfpb-link--default": {
+          "id": "web-components-cfpb-link--default",
+          "name": "Default",
+          "snippet": "<cfpb-link>\n  <a href=\"#\">Learn more about mortgages</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "colorTheme",
+              "name": "color-theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkVariant",
+              "name": "link-variant",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noTopBorder",
+              "name": "no-top-border",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noUnderline",
+              "name": "no-underline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">Learn more about mortgages</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        },
+        "web-components-cfpb-link--external": {
+          "id": "web-components-cfpb-link--external",
+          "name": "External",
+          "snippet": "<cfpb-link link-variant=\"external\">\n  <a href=\"#\">Visit an external site</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "link-variant",
+              "mode": "render",
+              "text": " link-variant=\"external\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "colorTheme",
+              "name": "color-theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noTopBorder",
+              "name": "no-top-border",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noUnderline",
+              "name": "no-underline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">Visit an external site</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        },
+        "web-components-cfpb-link--download": {
+          "id": "web-components-cfpb-link--download",
+          "name": "Download",
+          "snippet": "<cfpb-link link-variant=\"download\">\n  <a href=\"#\">Download the report</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "link-variant",
+              "mode": "render",
+              "text": " link-variant=\"download\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "colorTheme",
+              "name": "color-theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noTopBorder",
+              "name": "no-top-border",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noUnderline",
+              "name": "no-underline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">Download the report</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        },
+        "web-components-cfpb-link--nav-right": {
+          "id": "web-components-cfpb-link--nav-right",
+          "name": "Nav Right",
+          "snippet": "<cfpb-link link-variant=\"nav-right\">\n  <a href=\"#\">Next page</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "link-variant",
+              "mode": "render",
+              "text": " link-variant=\"nav-right\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "colorTheme",
+              "name": "color-theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noTopBorder",
+              "name": "no-top-border",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noUnderline",
+              "name": "no-underline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">Next page</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        },
+        "web-components-cfpb-link--nav-left": {
+          "id": "web-components-cfpb-link--nav-left",
+          "name": "Nav Left",
+          "snippet": "<cfpb-link link-variant=\"nav-left\">\n  <a href=\"#\">Previous page</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "link-variant",
+              "mode": "render",
+              "text": " link-variant=\"nav-left\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "colorTheme",
+              "name": "color-theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noTopBorder",
+              "name": "no-top-border",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noUnderline",
+              "name": "no-underline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">Previous page</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        },
+        "web-components-cfpb-link--in-line": {
+          "id": "web-components-cfpb-link--in-line",
+          "name": "In Line",
+          "snippet": "<cfpb-link inline>\n  <a href=\"#\">an inline link</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": " inline",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "colorTheme",
+              "name": "color-theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkVariant",
+              "name": "link-variant",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noTopBorder",
+              "name": "no-top-border",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noUnderline",
+              "name": "no-underline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">an inline link</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        },
+        "web-components-cfpb-link--heading-sized": {
+          "id": "web-components-cfpb-link--heading-sized",
+          "name": "Heading Sized",
+          "snippet": "<cfpb-link size=\"h4\" color-theme=\"dark\" no-underline>\n  <a href=\"#\">Paying for college</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": " size=\"h4\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color-theme",
+              "mode": "render",
+              "text": " color-theme=\"dark\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "no-underline",
+              "mode": "render",
+              "text": " no-underline",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkVariant",
+              "name": "link-variant",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noTopBorder",
+              "name": "no-top-border",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">Paying for college</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        },
+        "web-components-cfpb-link--adjacent-links": {
+          "id": "web-components-cfpb-link--adjacent-links",
+          "name": "Adjacent Links",
+          "snippet": "html`\n  <cfpb-link><a href=\"#\">Mortgages</a></cfpb-link>\n  <cfpb-link><a href=\"#\">Credit cards</a></cfpb-link>\n  <cfpb-link><a href=\"#\">Student loads</a></cfpb-link>\n`",
+          "template": [
+            "html`\n  <cfpb-link><a href=\"#\">Mortgages</a></cfpb-link>\n  <cfpb-link><a href=\"#\">Credit cards</a></cfpb-link>\n  <cfpb-link><a href=\"#\">Student loads</a></cfpb-link>\n`"
+          ]
+        },
+        "web-components-cfpb-link--no-top-border": {
+          "id": "web-components-cfpb-link--no-top-border",
+          "name": "No Top Border",
+          "snippet": "<cfpb-link no-top-border>\n  <a href=\"#\">Mortgages</a>\n</cfpb-link>",
+          "template": [
+            "<cfpb-link",
+            {
+              "kind": "attr",
+              "arg": "no-top-border",
+              "mode": "render",
+              "text": " no-top-border",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "colorTheme",
+              "name": "color-theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkVariant",
+              "name": "link-variant",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "noUnderline",
+              "name": "no-underline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inline",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkAttributes",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkText",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  <a href=\"#\">Mortgages</a>",
+              "space": "\n  "
+            },
+            "\n</cfpb-link>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

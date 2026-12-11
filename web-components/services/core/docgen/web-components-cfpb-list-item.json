@@ -1,0 +1,55 @@
+{
+  "components": {
+    "web-components-cfpb-list-item": {
+      "id": "web-components-cfpb-list-item",
+      "name": "cfpb-list-item",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-list-item/cfpb-list-item.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The content for the list item.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default: The content for the list item.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-list-item/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbListItem",
+          "tagName": "cfpb-list-item",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content for the list item."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

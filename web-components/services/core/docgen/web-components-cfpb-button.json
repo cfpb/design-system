@@ -1,0 +1,657 @@
+{
+  "components": {
+    "web-components-cfpb-button": {
+      "id": "web-components-cfpb-button",
+      "name": "cfpb-button",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-button/cfpb-button.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The main content for the button.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "dividerColorVar": {
+          "name": "dividerColorVar",
+          "type": {
+            "name": "enum",
+            "value": [
+              "btn-warning-divider",
+              "btn-secondary-divider",
+              "btn-divider"
+            ]
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "\"btn-warning-divider\" | \"btn-secondary-divider\" | \"btn-divider\""
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "flushLeft": {
+          "name": "flushLeft",
+          "description": "Whether button is not rounded on left.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "flushRight": {
+          "name": "flushRight",
+          "description": "Whether button is not rounded on right.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "fullOnMobile": {
+          "name": "fullOnMobile",
+          "description": "Whether to be width 100% on mobile.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "iconLeft": {
+          "name": "iconLeft",
+          "description": "The name of the icon on the left.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "iconRight": {
+          "name": "iconRight",
+          "description": "The name of the icon on the right.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "isIconLeftSpin": {
+          "name": "isIconLeftSpin",
+          "description": "Whether the left icon spins or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "isIconRightSpin": {
+          "name": "isIconRightSpin",
+          "description": "Whether the right icon spins or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "styleAsLink": {
+          "name": "styleAsLink",
+          "description": "Style the button as a link.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the button is disabled or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "flush-left": {
+          "name": "flush-left",
+          "description": "Whether button is not rounded on left.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "flush-right": {
+          "name": "flush-right",
+          "description": "Whether button is not rounded on right.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "full-on-mobile": {
+          "name": "full-on-mobile",
+          "description": "Whether to be width 100% on mobile.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "The URL to link to (makes the button a link).",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "icon-left": {
+          "name": "icon-left",
+          "description": "The name of the icon on the left.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "icon-left-spin": {
+          "name": "icon-left-spin",
+          "description": "Whether the left icon spins or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "icon-right": {
+          "name": "icon-right",
+          "description": "The name of the icon on the right.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "icon-right-spin": {
+          "name": "icon-right-spin",
+          "description": "Whether the right icon spins or not.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "style-as-link": {
+          "name": "style-as-link",
+          "description": "Style the button as a link.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "The button type: button, submit, or reset.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The button variant: primary, secondary, or warning.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbButtonAttributes = {\n  /** Whether the button is disabled or not. */\n  disabled?: boolean = false;\n  /** Whether button is not rounded on left. */\n  'flush-left'?: boolean; // property: flushLeft\n  /** Whether button is not rounded on right. */\n  'flush-right'?: boolean; // property: flushRight\n  /** Whether to be width 100% on mobile. */\n  'full-on-mobile'?: boolean = false; // property: fullOnMobile\n  /** The URL to link to (makes the button a link). */\n  href?: string;\n  /** The name of the icon on the left. */\n  'icon-left'?: string; // property: iconLeft\n  /** Whether the left icon spins or not. */\n  'icon-left-spin'?: boolean = false; // property: isIconLeftSpin\n  /** The name of the icon on the right. */\n  'icon-right'?: string; // property: iconRight\n  /** Whether the right icon spins or not. */\n  'icon-right-spin'?: boolean = false; // property: isIconRightSpin\n  /** Style the button as a link. */\n  'style-as-link'?: boolean = false; // property: styleAsLink\n  /** The button type: button, submit, or reset. */\n  type?: string = 'button';\n  /** The button variant: primary, secondary, or warning. */\n  variant?: string = 'primary';\n}\n```\n\n## Properties\n\n```\nexport type CfpbButtonProperties = {\n  readonly dividerColorVar: \"btn-warning-divider\" | \"btn-secondary-divider\" | \"btn-divider\";\n}\n```\n\n## Slots\n\n- default: The main content for the button.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-button/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbButton",
+          "tagName": "cfpb-button",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "#btnClass",
+              "description": "The classes added to the button.",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "object"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#iconTextDom",
+              "privacy": "private",
+              "type": {
+                "text": "Ref<Element>"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#renderTextAndIcon",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#validType",
+              "description": "Ensure the type value is valid, and fall back to a default if not.",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#validVariant",
+              "description": "Ensure the variant value is valid, and fall back to a default if not.",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "description": "Whether the button is disabled or not.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dividerColorVar",
+              "readonly": true,
+              "type": {
+                "text": "\"btn-warning-divider\" | \"btn-secondary-divider\" | \"btn-divider\""
+              }
+            },
+            {
+              "kind": "field",
+              "name": "flushLeft",
+              "description": "Whether button is not rounded on left.",
+              "attribute": "flush-left",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "flushRight",
+              "description": "Whether button is not rounded on right.",
+              "attribute": "flush-right",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fullOnMobile",
+              "description": "Whether to be width 100% on mobile.",
+              "default": "false",
+              "attribute": "full-on-mobile",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "description": "The URL to link to (makes the button a link).",
+              "attribute": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "iconLeft",
+              "description": "The name of the icon on the left.",
+              "attribute": "icon-left",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "iconRight",
+              "description": "The name of the icon on the right.",
+              "attribute": "icon-right",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isIconLeftSpin",
+              "description": "Whether the left icon spins or not.",
+              "default": "false",
+              "attribute": "icon-left-spin",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isIconRightSpin",
+              "description": "Whether the right icon spins or not.",
+              "default": "false",
+              "attribute": "icon-right-spin",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "styleAsLink",
+              "description": "Style the button as a link.",
+              "default": "false",
+              "attribute": "style-as-link",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "description": "The button type: button, submit, or reset.",
+              "default": "'button'",
+              "attribute": "type",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "description": "The button variant: primary, secondary, or warning.",
+              "default": "'primary'",
+              "attribute": "variant",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "disabled",
+              "description": "Whether the button is disabled or not.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "flush-left",
+              "description": "Whether button is not rounded on left.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "flushLeft"
+            },
+            {
+              "name": "flush-right",
+              "description": "Whether button is not rounded on right.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "flushRight"
+            },
+            {
+              "name": "full-on-mobile",
+              "description": "Whether to be width 100% on mobile.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "fullOnMobile"
+            },
+            {
+              "name": "href",
+              "description": "The URL to link to (makes the button a link).",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "href"
+            },
+            {
+              "name": "icon-left",
+              "description": "The name of the icon on the left.",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "iconLeft"
+            },
+            {
+              "name": "icon-left-spin",
+              "description": "Whether the left icon spins or not.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isIconLeftSpin"
+            },
+            {
+              "name": "icon-right",
+              "description": "The name of the icon on the right.",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "iconRight"
+            },
+            {
+              "name": "icon-right-spin",
+              "description": "Whether the right icon spins or not.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "isIconRightSpin"
+            },
+            {
+              "name": "style-as-link",
+              "description": "Style the button as a link.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "styleAsLink"
+            },
+            {
+              "name": "type",
+              "description": "The button type: button, submit, or reset.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'button'",
+              "fieldName": "type"
+            },
+            {
+              "name": "variant",
+              "description": "The button variant: primary, secondary, or warning.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'primary'",
+              "fieldName": "variant"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The main content for the button."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

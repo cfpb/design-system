@@ -1,0 +1,74 @@
+{
+  "components": {
+    "web-components-cfpb-expandable": {
+      "id": "web-components-cfpb-expandable",
+      "name": "cfpb-expandable",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-expandable/cfpb-expandable.stories.ts",
+      "stories": {
+        "web-components-cfpb-expandable--default": {
+          "id": "web-components-cfpb-expandable--default",
+          "name": "Default",
+          "snippet": "<cfpb-expandable>\n  <h3 slot=\"header\">Section header</h3>\n  <p slot=\"content\">Expandable section content</p>\n</cfpb-expandable>",
+          "template": [
+            "<cfpb-expandable",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "render",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "header-slot",
+              "name": "header",
+              "text": "\n  <h3 slot=\"header\">Section header</h3>",
+              "space": "\n  "
+            },
+            {
+              "kind": "slot",
+              "arg": "content-slot",
+              "name": "content",
+              "text": "\n  <p slot=\"content\">Expandable section content</p>",
+              "space": "\n  "
+            },
+            "\n</cfpb-expandable>"
+          ]
+        },
+        "web-components-cfpb-expandable--expanded": {
+          "id": "web-components-cfpb-expandable--expanded",
+          "name": "Expanded",
+          "snippet": "<cfpb-expandable open>\n  <h3 slot=\"header\">Section header</h3>\n  <p slot=\"content\">Expandable section content</p>\n</cfpb-expandable>",
+          "template": [
+            "<cfpb-expandable",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "render",
+              "text": " open",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "header-slot",
+              "name": "header",
+              "text": "\n  <h3 slot=\"header\">Section header</h3>",
+              "space": "\n  "
+            },
+            {
+              "kind": "slot",
+              "arg": "content-slot",
+              "name": "content",
+              "text": "\n  <p slot=\"content\">Expandable section content</p>",
+              "space": "\n  "
+            },
+            "\n</cfpb-expandable>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,60 @@
+{
+  "components": {
+    "web-components-cfpb-tagline": {
+      "id": "web-components-cfpb-tagline",
+      "name": "cfpb-tagline",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-tagline/cfpb-tagline.stories.ts",
+      "stories": {
+        "web-components-cfpb-tagline--default": {
+          "id": "web-components-cfpb-tagline--default",
+          "name": "Default",
+          "snippet": "<cfpb-tagline>\n  An official website of the United States government.\n</cfpb-tagline>",
+          "template": [
+            "<cfpb-tagline",
+            {
+              "kind": "attr",
+              "arg": "islarge",
+              "mode": "render",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  An official website of the United States government.",
+              "space": "\n  "
+            },
+            "\n</cfpb-tagline>"
+          ]
+        },
+        "web-components-cfpb-tagline--large": {
+          "id": "web-components-cfpb-tagline--large",
+          "name": "Large",
+          "snippet": "<cfpb-tagline islarge>\n  An official website of the United States government.\n</cfpb-tagline>",
+          "template": [
+            "<cfpb-tagline",
+            {
+              "kind": "attr",
+              "arg": "islarge",
+              "mode": "render",
+              "text": " islarge",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  An official website of the United States government.",
+              "space": "\n  "
+            },
+            "\n</cfpb-tagline>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

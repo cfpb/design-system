@@ -1,0 +1,110 @@
+{
+  "components": {
+    "web-components-cfpb-icon": {
+      "id": "web-components-cfpb-icon",
+      "name": "cfpb-icon",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-icon/cfpb-icon.stories.ts",
+      "stories": {
+        "web-components-cfpb-icon--default": {
+          "id": "web-components-cfpb-icon--default",
+          "name": "Default",
+          "snippet": "<cfpb-icon name=\"approved-round\"></cfpb-icon>",
+          "template": [
+            "<cfpb-icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": " name=\"approved-round\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></cfpb-icon>"
+          ]
+        },
+        "web-components-cfpb-icon--spinning": {
+          "id": "web-components-cfpb-icon--spinning",
+          "name": "Spinning",
+          "snippet": "<cfpb-icon name=\"update\" spin></cfpb-icon>",
+          "template": [
+            "<cfpb-icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": " name=\"update\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spin",
+              "mode": "field",
+              "text": " spin",
+              "space": " "
+            },
+            "></cfpb-icon>"
+          ]
+        },
+        "web-components-cfpb-icon--colors": {
+          "id": "web-components-cfpb-icon--colors",
+          "name": "Colors",
+          "snippet": "html`\n  <cfpb-icon name=\"${'approved-round'}\"></cfpb-icon>\n  <cfpb-icon\n    name=\"${'approved-round'}\"\n    style=\"--icon-color: var(--gray)\"\n  ></cfpb-icon>\n  <cfpb-icon name=\"${'approved-round'}\" style=\"--icon-color: var(--red)\"></cfpb-icon>\n  <cfpb-icon\n    name=\"${'approved-round'}\"\n    style=\"--icon-color: var(--gold)\"\n  ></cfpb-icon>\n  <cfpb-icon\n    name=\"${'approved-round'}\"\n    style=\"--icon-color: var(--green)\"\n  ></cfpb-icon>\n`",
+          "template": [
+            "html`\n  <cfpb-icon name=\"${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'approved-round'"
+            },
+            "}\"></cfpb-icon>\n  <cfpb-icon\n    name=\"${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'approved-round'"
+            },
+            "}\"\n    style=\"--icon-color: var(--gray)\"\n  ></cfpb-icon>\n  <cfpb-icon name=\"${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'approved-round'"
+            },
+            "}\" style=\"--icon-color: var(--red)\"></cfpb-icon>\n  <cfpb-icon\n    name=\"${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'approved-round'"
+            },
+            "}\"\n    style=\"--icon-color: var(--gold)\"\n  ></cfpb-icon>\n  <cfpb-icon\n    name=\"${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'approved-round'"
+            },
+            "}\"\n    style=\"--icon-color: var(--green)\"\n  ></cfpb-icon>\n`"
+          ]
+        },
+        "web-components-cfpb-icon--inherits-color-from-parent": {
+          "id": "web-components-cfpb-icon--inherits-color-from-parent",
+          "name": "Inherits Color From Parent",
+          "snippet": "html`\n  <span style=\"color: var(--pacific)\">\n    <cfpb-icon name=\"${'approved-round'}\"></cfpb-icon>\n    Text and icon share one color.\n  </span>\n`",
+          "template": [
+            "html`\n  <span style=\"color: var(--pacific)\">\n    <cfpb-icon name=\"${",
+            {
+              "kind": "code",
+              "arg": "name",
+              "text": "'approved-round'"
+            },
+            "}\"></cfpb-icon>\n    Text and icon share one color.\n  </span>\n`"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

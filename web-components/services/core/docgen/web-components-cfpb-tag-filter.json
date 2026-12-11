@@ -1,0 +1,190 @@
+{
+  "components": {
+    "web-components-cfpb-tag-filter": {
+      "id": "web-components-cfpb-tag-filter",
+      "name": "cfpb-tag-filter",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-tag-filter/cfpb-tag-filter.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "item-click-event": {
+          "name": "item-click",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "focus-method": {
+          "name": "focus",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<void>"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "The content for the filter tag.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "for": {
+          "name": "for",
+          "description": "Associate the label with an ID elsewhere.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "value": {
+          "name": "value",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbTagFilterAttributes = {\n  /** Associate the label with an ID elsewhere. */\n  for?: string = '';\n  value?: string = '';\n}\n```\n\n## Events\n\n```\nexport type CfpbTagFilterEvents = {\n  'item-click': CustomEvent;\n}\n```\n\n## Methods\n\n```\nexport type CfpbTagFilterMethods = {\n  focus(): Promise<void>;\n}\n```\n\n## Slots\n\n- default: The content for the filter tag.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-tag-filter/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbTagFilter",
+          "tagName": "cfpb-tag-filter",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "method",
+              "name": "#onClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "for",
+              "description": "Associate the label with an ID elsewhere.",
+              "default": "''",
+              "attribute": "for",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "default": "''",
+              "attribute": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "for",
+              "description": "Associate the label with an ID elsewhere.",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "for"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "item-click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "{ target: this; }"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content for the filter tag."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

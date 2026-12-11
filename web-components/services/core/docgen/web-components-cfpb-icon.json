@@ -1,0 +1,104 @@
+{
+  "components": {
+    "web-components-cfpb-icon": {
+      "id": "web-components-cfpb-icon",
+      "name": "cfpb-icon",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-icon/cfpb-icon.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "The name of the icon, based off the SVG filename.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "spin": {
+          "name": "spin",
+          "description": "Whether the icon spins, for loading and in progress states.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbIconAttributes = {\n  /** The name of the icon, based off the SVG filename. */\n  name?: string;\n  /** Whether the icon spins, for loading and in progress states. */\n  spin?: boolean;\n}\n```",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-icon/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbIcon",
+          "tagName": "cfpb-icon",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "description": "The name of the icon, based off the SVG filename.",
+              "attribute": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "spin",
+              "description": "Whether the icon spins, for loading and in progress states.",
+              "attribute": "spin",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "description": "The name of the icon, based off the SVG filename.",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "name"
+            },
+            {
+              "name": "spin",
+              "description": "Whether the icon spins, for loading and in progress states.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "spin"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

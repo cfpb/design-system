@@ -1,0 +1,540 @@
+{
+  "components": {
+    "web-components-cfpb-link": {
+      "id": "web-components-cfpb-link",
+      "name": "cfpb-link",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-link/cfpb-link.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "renderLink-method": {
+          "name": "renderLink",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => TemplateResult<1>"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "description": "Slot for the link text.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "colorTheme": {
+          "name": "colorTheme",
+          "description": "Color of the link. Taks `dark`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "linkVariant": {
+          "name": "linkVariant",
+          "description": "The type of link it is. EG external, download, etc.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "noTopBorder": {
+          "name": "noTopBorder",
+          "description": "Removes the top border on mobile.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "noUnderline": {
+          "name": "noUnderline",
+          "description": "Removes the underline except when hovering.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "color-theme": {
+          "name": "color-theme",
+          "description": "Color of the link. Taks `dark`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Whether the link is an inline link.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "link-variant": {
+          "name": "link-variant",
+          "description": "The type of link it is. EG external, download, etc.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "linkAttributes": {
+          "name": "linkAttributes",
+          "description": "The attr on the slotted link.",
+          "type": {
+            "name": "object",
+            "value": {}
+          },
+          "table": {
+            "type": {
+              "summary": "object"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "attributes"
+          }
+        },
+        "linkText": {
+          "name": "linkText",
+          "description": "Text of the slotted link.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "no-top-border": {
+          "name": "no-top-border",
+          "description": "Removes the top border on mobile.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "no-underline": {
+          "name": "no-underline",
+          "description": "Removes the underline except when hovering.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the link EG h4. When omitted its the normal size.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbLinkAttributes = {\n  /** Color of the link. Taks `dark`. */\n  'color-theme'?: string; // property: colorTheme\n  /** Whether the link is an inline link. */\n  inline?: boolean;\n  /** The type of link it is. EG external, download, etc. */\n  'link-variant'?: string; // property: linkVariant\n  /** The attr on the slotted link. */\n  linkAttributes?: object = {};\n  /** Text of the slotted link. */\n  linkText?: string = '';\n  /** Removes the top border on mobile. */\n  'no-top-border'?: boolean; // property: noTopBorder\n  /** Removes the underline except when hovering. */\n  'no-underline'?: boolean; // property: noUnderline\n  /** The size of the link EG h4. When omitted its the normal size. */\n  size?: string;\n}\n```\n\n## Methods\n\n```\nexport type CfpbLinkMethods = {\n  renderLink(): TemplateResult<1>;\n}\n```\n\n## Slots\n\n- default: Slot for the link text.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-link/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbLink",
+          "tagName": "cfpb-link",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "#anchorRef",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "Ref<Element>"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#extractAnchorData",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#iconLeft",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "\"\" | \"left\""
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#iconRight",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "\"\" | \"download\" | \"right\" | \"external-link\""
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#removeTopBorder",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slottedAnchor",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#underline",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "\"\" | \"all\" | \"none\" | \"tablet-up\""
+              }
+            },
+            {
+              "kind": "field",
+              "name": "colorTheme",
+              "description": "Color of the link. Taks `dark`.",
+              "attribute": "color-theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "description": "Whether the link is an inline link.",
+              "attribute": "inline",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "linkAttributes",
+              "description": "The attr on the slotted link.",
+              "default": "{}",
+              "attribute": "linkAttributes",
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "object"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "linkText",
+              "description": "Text of the slotted link.",
+              "default": "''",
+              "attribute": "linkText",
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "linkVariant",
+              "description": "The type of link it is. EG external, download, etc.",
+              "attribute": "link-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "noTopBorder",
+              "description": "Removes the top border on mobile.",
+              "attribute": "no-top-border",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "noUnderline",
+              "description": "Removes the underline except when hovering.",
+              "attribute": "no-underline",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLink",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "description": "The size of the link EG h4. When omitted its the normal size.",
+              "attribute": "size",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variants",
+              "static": true,
+              "inheritedFrom": {
+                "name": "MixinLink",
+                "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/mixin-link/index.js"
+              },
+              "type": {
+                "text": "Set<string>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "color-theme",
+              "description": "Color of the link. Taks `dark`.",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorTheme"
+            },
+            {
+              "name": "inline",
+              "description": "Whether the link is an inline link.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "inline"
+            },
+            {
+              "name": "link-variant",
+              "description": "The type of link it is. EG external, download, etc.",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "linkVariant"
+            },
+            {
+              "name": "linkAttributes",
+              "description": "The attr on the slotted link.",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "fieldName": "linkAttributes"
+            },
+            {
+              "name": "linkText",
+              "description": "Text of the slotted link.",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "linkText"
+            },
+            {
+              "name": "no-top-border",
+              "description": "Removes the top border on mobile.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "noTopBorder"
+            },
+            {
+              "name": "no-underline",
+              "description": "Removes the underline except when hovering.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "noUnderline"
+            },
+            {
+              "name": "size",
+              "description": "The size of the link EG h4. When omitted its the normal size.",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "size"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Slot for the link text."
+            }
+          ],
+          "mixins": [
+            {
+              "name": "MixinLink",
+              "module": "/home/runner/work/design-system/design-system/packages/cfpb-design-system/src/elements/cfpb-link/index.js"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

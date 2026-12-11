@@ -1,0 +1,856 @@
+{
+  "components": {
+    "web-components-cfpb-button": {
+      "id": "web-components-cfpb-button",
+      "name": "cfpb-button",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-button/cfpb-button.stories.ts",
+      "stories": {
+        "web-components-cfpb-button--primary": {
+          "id": "web-components-cfpb-button--primary",
+          "name": "Primary",
+          "snippet": "<cfpb-button variant=\"primary\">Button label</cfpb-button>",
+          "template": [
+            "<cfpb-button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushLeft",
+              "name": "flush-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushRight",
+              "name": "flush-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullOnMobile",
+              "name": "full-on-mobile",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconLeft",
+              "name": "icon-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconRight",
+              "name": "icon-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconLeftSpin",
+              "name": "icon-left-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconRightSpin",
+              "name": "icon-right-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "styleAsLink",
+              "name": "style-as-link",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "Button label"
+            },
+            "</cfpb-button>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "dividerColorVar",
+                  "name": "dividerColorVar",
+                  "tag": "cfpb-button"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-button--secondary": {
+          "id": "web-components-cfpb-button--secondary",
+          "name": "Secondary",
+          "snippet": "<cfpb-button variant=\"secondary\">Button label</cfpb-button>",
+          "template": [
+            "<cfpb-button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushLeft",
+              "name": "flush-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushRight",
+              "name": "flush-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullOnMobile",
+              "name": "full-on-mobile",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconLeft",
+              "name": "icon-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconRight",
+              "name": "icon-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconLeftSpin",
+              "name": "icon-left-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconRightSpin",
+              "name": "icon-right-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "styleAsLink",
+              "name": "style-as-link",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "Button label"
+            },
+            "</cfpb-button>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "dividerColorVar",
+                  "name": "dividerColorVar",
+                  "tag": "cfpb-button"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-button--warning": {
+          "id": "web-components-cfpb-button--warning",
+          "name": "Warning",
+          "snippet": "<cfpb-button variant=\"warning\">Button label</cfpb-button>",
+          "template": [
+            "<cfpb-button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": " variant=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushLeft",
+              "name": "flush-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushRight",
+              "name": "flush-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullOnMobile",
+              "name": "full-on-mobile",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconLeft",
+              "name": "icon-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconRight",
+              "name": "icon-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconLeftSpin",
+              "name": "icon-left-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconRightSpin",
+              "name": "icon-right-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "styleAsLink",
+              "name": "style-as-link",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "Button label"
+            },
+            "</cfpb-button>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "dividerColorVar",
+                  "name": "dividerColorVar",
+                  "tag": "cfpb-button"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-button--disabled": {
+          "id": "web-components-cfpb-button--disabled",
+          "name": "Disabled",
+          "snippet": "<cfpb-button variant=\"primary\" disabled>Button label</cfpb-button>",
+          "template": [
+            "<cfpb-button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushLeft",
+              "name": "flush-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushRight",
+              "name": "flush-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullOnMobile",
+              "name": "full-on-mobile",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconLeft",
+              "name": "icon-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconRight",
+              "name": "icon-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconLeftSpin",
+              "name": "icon-left-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconRightSpin",
+              "name": "icon-right-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "styleAsLink",
+              "name": "style-as-link",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "Button label"
+            },
+            "</cfpb-button>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "dividerColorVar",
+                  "name": "dividerColorVar",
+                  "tag": "cfpb-button"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-button--as-link": {
+          "id": "web-components-cfpb-button--as-link",
+          "name": "As Link",
+          "snippet": "<cfpb-button variant=\"primary\" href=\"#\" style-as-link>Button label</cfpb-button>",
+          "template": [
+            "<cfpb-button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "mode": "field",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style-as-link",
+              "mode": "render",
+              "text": " style-as-link",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushLeft",
+              "name": "flush-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushRight",
+              "name": "flush-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullOnMobile",
+              "name": "full-on-mobile",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconLeft",
+              "name": "icon-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconRight",
+              "name": "icon-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconLeftSpin",
+              "name": "icon-left-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconRightSpin",
+              "name": "icon-right-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "Button label"
+            },
+            "</cfpb-button>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "dividerColorVar",
+                  "name": "dividerColorVar",
+                  "tag": "cfpb-button"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-button--with-icon": {
+          "id": "web-components-cfpb-button--with-icon",
+          "name": "With Icon",
+          "snippet": "<cfpb-button variant=\"primary\" icon-right=\"download\">Button label</cfpb-button>",
+          "template": [
+            "<cfpb-button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-right",
+              "mode": "render",
+              "text": " icon-right=\"download\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushLeft",
+              "name": "flush-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushRight",
+              "name": "flush-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullOnMobile",
+              "name": "full-on-mobile",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconLeft",
+              "name": "icon-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconLeftSpin",
+              "name": "icon-left-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconRightSpin",
+              "name": "icon-right-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "styleAsLink",
+              "name": "style-as-link",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "Button label"
+            },
+            "</cfpb-button>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "dividerColorVar",
+                  "name": "dividerColorVar",
+                  "tag": "cfpb-button"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        },
+        "web-components-cfpb-button--with-spinning-icon": {
+          "id": "web-components-cfpb-button--with-spinning-icon",
+          "name": "With Spinning Icon",
+          "snippet": "<cfpb-button variant=\"primary\" icon-left=\"update\" icon-left-spin>\n  Button label\n</cfpb-button>",
+          "template": [
+            "<cfpb-button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-left",
+              "mode": "render",
+              "text": " icon-left=\"update\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-left-spin",
+              "mode": "render",
+              "text": " icon-left-spin",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushLeft",
+              "name": "flush-left",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flushRight",
+              "name": "flush-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullOnMobile",
+              "name": "full-on-mobile",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconRight",
+              "name": "icon-right",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIconRightSpin",
+              "name": "icon-right-spin",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "styleAsLink",
+              "name": "style-as-link",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": "\n  Button label",
+              "space": "\n  "
+            },
+            "\n</cfpb-button>",
+            {
+              "kind": "props",
+              "spread": true,
+              "properties": [
+                {
+                  "arg": "dividerColorVar",
+                  "name": "dividerColorVar",
+                  "tag": "cfpb-button"
+                }
+              ],
+              "text": "",
+              "space": "\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

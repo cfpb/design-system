@@ -1,0 +1,149 @@
+{
+  "components": {
+    "web-components-cfpb-alert": {
+      "id": "web-components-cfpb-alert",
+      "name": "cfpb-alert",
+      "path": "./packages/cfpb-design-system/src/elements/cfpb-alert/cfpb-alert.stories.ts",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "description": "The main explanation and optional list.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "type": {
+            "name": "other",
+            "value": "any"
+          },
+          "control": false,
+          "table": {
+            "type": {},
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "The message heading on an alert.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Alert'"
+            },
+            "category": "attributes"
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "The alert status: error, success, warning, info, loading.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'info'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CfpbAlertAttributes = {\n  /** The message heading on an alert. */\n  message?: string = 'Alert';\n  /** The alert status: error, success, warning, info, loading. */\n  status?: string = 'info';\n}\n```\n\n## Properties\n\n```\nexport type CfpbAlertProperties = {\n  readonly icon: any;\n}\n```\n\n## Slots\n\n- default: The main explanation and optional list.",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "packages/cfpb-design-system/src/elements/cfpb-alert/index.js",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CfpbAlert",
+          "tagName": "cfpb-alert",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "icon",
+              "readonly": true,
+              "parsedType": {
+                "text": "any"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "init",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "description": "The message heading on an alert.",
+              "default": "'Alert'",
+              "attribute": "message",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "description": "The alert status: error, success, warning, info, loading.",
+              "default": "'info'",
+              "attribute": "status",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "message",
+              "description": "The message heading on an alert.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Alert'",
+              "fieldName": "message"
+            },
+            {
+              "name": "status",
+              "description": "The alert status: error, success, warning, info, loading.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'info'",
+              "fieldName": "status"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The main explanation and optional list."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

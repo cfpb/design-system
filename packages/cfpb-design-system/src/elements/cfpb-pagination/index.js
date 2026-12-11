@@ -6,7 +6,7 @@ import { I18nService, MediaQueryService } from '../utilities/';
 
 /**
  *
- * @element cfpb-pagination
+ * @tag cfpb-pagination
  * @slot - Slot for passing in i18n (internationalization) service strings via a <template>.
  * @property {number} currentPage - The currently selected page.
  * @property {number} maxPage - The maximum page count.

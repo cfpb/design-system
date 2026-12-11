@@ -12,7 +12,7 @@ const VALID_VALIDATION = ['error', 'warning', 'success'];
 const VALID_TYPES = ['checkbox', 'radio'];
 
 /**
- * @element cfpb-form-choice
+ * @tag cfpb-form-choice
  * @slot - The label for the form input.
  * @property {boolean} checked - Whether the choice is checked or not.
  * @property {boolean} disabled - Whether the choice is disabled or not.

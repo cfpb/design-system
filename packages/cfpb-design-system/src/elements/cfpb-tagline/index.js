@@ -4,7 +4,7 @@ import { CfpbFlagUsa } from '../cfpb-flag-usa';
 import styles from './styles.component.scss?inline';
 
 /**
- * @element cfpb-tagline
+ * @tag cfpb-tagline
  * @slot - The main content for the tagline.
  * @property {boolean} isLarge - Whether to use the larger tagline appearance.
  */
@@ -14,7 +14,7 @@ export class CfpbTagline extends LitElement {
   `;
 
   static properties = {
-    isLarge: { type: Boolean, reflect: true },
+    isLarge: { type: Boolean, reflect: true, attribute: 'islarge' },
   };
 
   constructor() {

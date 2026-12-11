@@ -12,8 +12,7 @@ const VALID_VARIANTS = ['primary', 'secondary', 'warning'];
 const VALID_TYPES = ['button', 'submit', 'reset'];
 
 /**
- *
- * @element cfpb-button
+ * @tag cfpb-button
  * @slot - The main content for the button.
  * @property {string} type - The button type: button, submit, or reset.
  * @property {string} href - The URL to link to (makes the button a link).

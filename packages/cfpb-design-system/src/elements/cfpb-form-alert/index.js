@@ -4,7 +4,7 @@ import styles from './styles.component.scss?inline';
 import { CfpbIcon } from '../cfpb-icon';
 
 /**
- * @element cfpb-form-alert
+ * @tag cfpb-form-alert
  * @slot - The text for the form alert.
  * @property {string} validation - Validation style: error, warning, success.
  */

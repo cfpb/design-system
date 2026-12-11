@@ -116,7 +116,7 @@ variation_groups:
 
           /**
            *
-           * @element cfpb-expandable
+           * @tag cfpb-expandable
            * @slot header - The header content for the expandable.
            * @slot content - The content within the expandable.
            * @fires expandbegin - The expandable started expanding.

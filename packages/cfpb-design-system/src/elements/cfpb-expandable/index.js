@@ -6,8 +6,7 @@ import { MaxHeightTransition } from '../../utilities/transition/max-height-trans
 import { FlyoutMenu } from '../../utilities/behavior/flyout-menu';
 
 /**
- *
- * @element cfpb-expandable
+ * @tag cfpb-expandable
  * @slot header - The header content for the expandable.
  * @slot content - The content within the expandable.
  * @fires expandbegin - The expandable started expanding.

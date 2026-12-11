@@ -6,7 +6,7 @@ import { errorIcon as icon } from '../../components/cfpb-icons/icons-lib';
 
 /**
  *
- * @element cfpb-tag-filter
+ * @tag cfpb-tag-filter
  * @slot - The content for the filter tag.
  * @property {string} for - Associate the label with an ID elsewhere.
  */

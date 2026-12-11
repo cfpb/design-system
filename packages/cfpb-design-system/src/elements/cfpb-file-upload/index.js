@@ -5,8 +5,7 @@ import styles from './styles.component.css?inline';
 import { CfpbButton } from '../cfpb-button';
 
 /**
- *
- * @element cfpb-file-upload
+ * @tag cfpb-file-upload
  * @slot - The main content for the upload button.
  */
 export class CfpbFileUpload extends LitElement {

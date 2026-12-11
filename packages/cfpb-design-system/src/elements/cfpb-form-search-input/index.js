@@ -5,7 +5,7 @@ import styles from './styles.component.scss?inline';
 import { CfpbIcon } from '../cfpb-icon';
 
 /**
- * @element cfpb-form-search-input
+ * @tag cfpb-form-search-input
  * @property {boolean} disabled - Whether the input is disabled or not.
  * @property {string} validation - Validation style: error, warning, success.
  * @property {string} label - The inpupt text that is visually hidden.

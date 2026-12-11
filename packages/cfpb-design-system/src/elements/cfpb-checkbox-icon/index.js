@@ -7,7 +7,7 @@ import { CfpbIcon } from '../cfpb-icon';
 const VALID_VALIDATION = ['error', 'warning', 'success'];
 
 /**
- * @element cfpb-checkbox-icon
+ * @tag cfpb-checkbox-icon
  * @property {boolean} borderless - Whether the checkbox has a border or not.
  * @property {boolean} checked - Whether the checkbox is checked or not.
  * @property {boolean} disabled - Whether the checkbox is disabled or not.
@@ -48,6 +48,10 @@ export class CfpbCheckboxIcon extends LitElement {
       : undefined;
   }
 
+  /**
+   * The parent calls this when cursor enters it.
+   * If disabled, does nothing. Otherwise shows `:hover`
+   */
   mouseover() {
     if (!this.disabled) {
       this.#hover = true;
@@ -55,11 +59,19 @@ export class CfpbCheckboxIcon extends LitElement {
     }
   }
 
+  /**
+   * The parent calls this when the cursor leaves.
+   * Removes `:hover`.
+   */
   mouseleave() {
     this.#hover = false;
     this.requestUpdate();
   }
 
+  /**
+   * Parent calls this when its input gets focus. Does nothing when disabled.
+   * Shows `:focus` but isn't actually moving focus.
+   */
   focus() {
     if (!this.disabled) {
       this.#focus = true;
@@ -67,6 +79,10 @@ export class CfpbCheckboxIcon extends LitElement {
     }
   }
 
+  /**
+   * Parent calls this when input loses focus.
+   * Remove `:focus`
+   */
   blur() {
     this.#focus = false;
     this.requestUpdate();

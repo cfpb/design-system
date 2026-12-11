@@ -31,6 +31,10 @@ yarn build-decap
 # Must run after Jekyll so the parent directory exists and Jekyll doesn't wipe it
 yarn build-storybook --output-dir "$target_dir/web-components"
 
+# Storybook 11 creates a _manager-chunks and Jekyll drops it.
+# Since the site is built already dont build it again.
+touch "$target_dir/.nojekyll"
+
 # Remove the built Jekyll website from .gitignore
 sed -i '/_site/d' ./.gitignore
 

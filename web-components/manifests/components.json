@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "components": {
+    "web-components-cfpb-alert": {
+      "id": "web-components-cfpb-alert",
+      "name": "cfpb-alert",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-alert.json#/components/web-components-cfpb-alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-alert.json#/components/web-components-cfpb-alert"
+      }
+    },
+    "web-components-cfpb-button": {
+      "id": "web-components-cfpb-button",
+      "name": "cfpb-button",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-button.json#/components/web-components-cfpb-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-button.json#/components/web-components-cfpb-button"
+      }
+    },
+    "web-components-cfpb-checkbox-icon": {
+      "id": "web-components-cfpb-checkbox-icon",
+      "name": "cfpb-checkbox-icon",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-checkbox-icon.json#/components/web-components-cfpb-checkbox-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-checkbox-icon.json#/components/web-components-cfpb-checkbox-icon"
+      }
+    },
+    "web-components-cfpb-expandable": {
+      "id": "web-components-cfpb-expandable",
+      "name": "cfpb-expandable",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-expandable.json#/components/web-components-cfpb-expandable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-expandable.json#/components/web-components-cfpb-expandable"
+      }
+    },
+    "web-components-cfpb-icon": {
+      "id": "web-components-cfpb-icon",
+      "name": "cfpb-icon",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-icon.json#/components/web-components-cfpb-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-icon.json#/components/web-components-cfpb-icon"
+      }
+    },
+    "web-components-cfpb-label": {
+      "id": "web-components-cfpb-label",
+      "name": "cfpb-label",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-label.json#/components/web-components-cfpb-label"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-label.json#/components/web-components-cfpb-label"
+      }
+    },
+    "web-components-cfpb-link": {
+      "id": "web-components-cfpb-link",
+      "name": "cfpb-link",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-link.json#/components/web-components-cfpb-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-link.json#/components/web-components-cfpb-link"
+      }
+    },
+    "web-components-cfpb-list-item": {
+      "id": "web-components-cfpb-list-item",
+      "name": "cfpb-list-item",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-list-item.json#/components/web-components-cfpb-list-item"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-list-item.json#/components/web-components-cfpb-list-item"
+      }
+    },
+    "web-components-cfpb-tag-filter": {
+      "id": "web-components-cfpb-tag-filter",
+      "name": "cfpb-tag-filter",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-tag-filter.json#/components/web-components-cfpb-tag-filter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-tag-filter.json#/components/web-components-cfpb-tag-filter"
+      }
+    },
+    "web-components-cfpb-tagline": {
+      "id": "web-components-cfpb-tagline",
+      "name": "cfpb-tagline",
+      "docgen": {
+        "$ref": "../services/core/docgen/web-components-cfpb-tagline.json#/components/web-components-cfpb-tagline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/web-components-cfpb-tagline.json#/components/web-components-cfpb-tagline"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}

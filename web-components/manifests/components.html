@@ -1,0 +1,2140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">10 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">10/10 infos</a><span class="filter-pill ok" aria-disabled="true">45 stories ok</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>custom-elements-manifest</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="web-components-cfpb-alert"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-alert">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-alert</h2>
+      <div class="badges">
+        <label for="c-0-web-components-cfpb-alert-props" class="badge ok as-toggle">API description</label>
+        <label for="c-0-web-components-cfpb-alert-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-0-web-components-cfpb-alert-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-alert/cfpb-alert.stories.ts">web-components-cfpb-alert · ./packages/cfpb-design-system/src/elements/cfpb-alert/cfpb-alert.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-web-components-cfpb-alert-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-web-components-cfpb-alert-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-web-components-cfpb-alert-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-alert } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbAlertAttributes = {
+  /** The message heading on an alert. */
+  message?: string = &#39;Alert&#39;;
+  /** The alert status: error, success, warning, info, loading. */
+  status?: string = &#39;info&#39;;
+}
+```
+
+## Properties
+
+```
+export type CfpbAlertProperties = {
+  readonly icon: any;
+}
+```
+
+## Slots
+
+- default: The main explanation and optional list.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Information</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-alert status=&quot;info&quot; message=&quot;Information alert&quot;&gt;
+  &lt;span&gt;You can also add an explanation to the alert.&lt;/span&gt;
+&lt;/cfpb-alert&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Message Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-alert status=&quot;info&quot; message=&quot;Message only&quot;&gt;&lt;/cfpb-alert&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Links</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-alert status=&quot;info&quot; message=&quot;Information alert&quot;&gt;
+  &lt;span&gt;This is the explanation of the alert.&lt;/span&gt;
+  &lt;cfpb-list gap=&quot;compact&quot;&gt;
+    &lt;cfpb-link link-variant=&quot;nav-right&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;This is a link below the explanation&lt;/a&gt;
+    &lt;/cfpb-link&gt;
+    &lt;cfpb-link link-variant=&quot;external&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;This is an external link&lt;/a&gt;
+    &lt;/cfpb-link&gt;
+  &lt;/cfpb-list&gt;
+&lt;/cfpb-alert&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Success</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-alert status=&quot;success&quot; message=&quot;11 results&quot;&gt;
+  &lt;span&gt;This is an optional explanation of the success message.&lt;/span&gt;
+&lt;/cfpb-alert&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Warning</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-alert status=&quot;warning&quot; message=&quot;No results found&quot;&gt;
+  &lt;span&gt;This is an optional explanation of the warning.&lt;/span&gt;
+&lt;/cfpb-alert&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-alert status=&quot;error&quot; message=&quot;There was a problem with your submission&quot;&gt;
+  &lt;span&gt;This is an optional explanation of the error.&lt;/span&gt;
+&lt;/cfpb-alert&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-alert status=&quot;loading&quot; message=&quot;Loading results&quot;&gt;
+  &lt;span&gt;This is an optional explanation of the loading state.&lt;/span&gt;
+&lt;/cfpb-alert&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-button</h2>
+      <div class="badges">
+        <label for="c-1-web-components-cfpb-button-props" class="badge ok as-toggle">API description</label>
+        <label for="c-1-web-components-cfpb-button-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-1-web-components-cfpb-button-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-button/cfpb-button.stories.ts">web-components-cfpb-button · ./packages/cfpb-design-system/src/elements/cfpb-button/cfpb-button.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-web-components-cfpb-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-web-components-cfpb-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-web-components-cfpb-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-button } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbButtonAttributes = {
+  /** Whether the button is disabled or not. */
+  disabled?: boolean = false;
+  /** Whether button is not rounded on left. */
+  &#39;flush-left&#39;?: boolean; // property: flushLeft
+  /** Whether button is not rounded on right. */
+  &#39;flush-right&#39;?: boolean; // property: flushRight
+  /** Whether to be width 100% on mobile. */
+  &#39;full-on-mobile&#39;?: boolean = false; // property: fullOnMobile
+  /** The URL to link to (makes the button a link). */
+  href?: string;
+  /** The name of the icon on the left. */
+  &#39;icon-left&#39;?: string; // property: iconLeft
+  /** Whether the left icon spins or not. */
+  &#39;icon-left-spin&#39;?: boolean = false; // property: isIconLeftSpin
+  /** The name of the icon on the right. */
+  &#39;icon-right&#39;?: string; // property: iconRight
+  /** Whether the right icon spins or not. */
+  &#39;icon-right-spin&#39;?: boolean = false; // property: isIconRightSpin
+  /** Style the button as a link. */
+  &#39;style-as-link&#39;?: boolean = false; // property: styleAsLink
+  /** The button type: button, submit, or reset. */
+  type?: string = &#39;button&#39;;
+  /** The button variant: primary, secondary, or warning. */
+  variant?: string = &#39;primary&#39;;
+}
+```
+
+## Properties
+
+```
+export type CfpbButtonProperties = {
+  readonly dividerColorVar: &quot;btn-warning-divider&quot; | &quot;btn-secondary-divider&quot; | &quot;btn-divider&quot;;
+}
+```
+
+## Slots
+
+- default: The main content for the button.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Primary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-button variant=&quot;primary&quot;&gt;Button label&lt;/cfpb-button&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Secondary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-button variant=&quot;secondary&quot;&gt;Button label&lt;/cfpb-button&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Warning</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-button variant=&quot;warning&quot;&gt;Button label&lt;/cfpb-button&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-button variant=&quot;primary&quot; disabled&gt;Button label&lt;/cfpb-button&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">As Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-button variant=&quot;primary&quot; href=&quot;#&quot; style-as-link&gt;Button label&lt;/cfpb-button&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-button variant=&quot;primary&quot; icon-right=&quot;download&quot;&gt;Button label&lt;/cfpb-button&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Spinning Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-button variant=&quot;primary&quot; icon-left=&quot;update&quot; icon-left-spin&gt;
+  Button label
+&lt;/cfpb-button&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-checkbox-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-checkbox-icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-checkbox-icon</h2>
+      <div class="badges">
+        <label for="c-2-web-components-cfpb-checkbox-icon-props" class="badge ok as-toggle">API description</label>
+        <label for="c-2-web-components-cfpb-checkbox-icon-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-2-web-components-cfpb-checkbox-icon-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-checkbox-icon/cfpb-checkbox-icon.stories.ts">web-components-cfpb-checkbox-icon · ./packages/cfpb-design-system/src/elements/cfpb-checkbox-icon/cfpb-checkbox-icon.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-web-components-cfpb-checkbox-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-web-components-cfpb-checkbox-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-web-components-cfpb-checkbox-icon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-checkbox-icon } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbCheckboxIconAttributes = {
+  /** Whether the checkbox has a border or not. */
+  borderless?: boolean = false;
+  /** Whether the checkbox is checked or not. */
+  checked?: boolean = false;
+  /** Whether the checkbox is disabled or not. */
+  disabled?: boolean = false;
+  /** Validation style: error, warning, success. */
+  validation?: string = &#39;&#39;;
+}
+```
+
+## Methods
+
+```
+export type CfpbCheckboxIconMethods = {
+  /**
+   * Parent calls this when input loses focus.
+   * Remove `:focus`
+   */
+  blur(): void;
+  /**
+   * Parent calls this when its input gets focus. Does nothing when disabled.
+   * Shows `:focus` but isn&#39;t actually moving focus.
+   */
+  focus(): void;
+  /**
+   * The parent calls this when the cursor leaves.
+   * Removes `:hover`.
+   */
+  mouseleave(): void;
+  /**
+   * The parent calls this when cursor enters it.
+   * If disabled, does nothing. Otherwise shows `:hover`
+   */
+  mouseover(): void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Unchecked</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-checkbox-icon&gt;&lt;/cfpb-checkbox-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Checked</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-checkbox-icon checked&gt;&lt;/cfpb-checkbox-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Borderless</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-checkbox-icon checked borderless&gt;&lt;/cfpb-checkbox-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-checkbox-icon disabled&gt;&lt;/cfpb-checkbox-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Validation Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-checkbox-icon validation=&quot;error&quot;&gt;&lt;/cfpb-checkbox-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Validation Warning</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-checkbox-icon validation=&quot;warning&quot;&gt;&lt;/cfpb-checkbox-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Validation Success</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-checkbox-icon validation=&quot;success&quot;&gt;&lt;/cfpb-checkbox-icon&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-expandable"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-expandable">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-expandable</h2>
+      <div class="badges">
+        <label for="c-3-web-components-cfpb-expandable-props" class="badge ok as-toggle">API description</label>
+        <label for="c-3-web-components-cfpb-expandable-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-3-web-components-cfpb-expandable-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-expandable/cfpb-expandable.stories.ts">web-components-cfpb-expandable · ./packages/cfpb-design-system/src/elements/cfpb-expandable/cfpb-expandable.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-web-components-cfpb-expandable-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-web-components-cfpb-expandable-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-web-components-cfpb-expandable-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-expandable } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbExpandableAttributes = {
+  /** Whether the expandable is expanded or not. */
+  open?: boolean = false; // property: isExpanded
+}
+```
+
+## Events
+
+```
+export type CfpbExpandableEvents = {
+  /** The expandables started collapsing. */
+  collapsebegin: Event;
+  /** The expandables finished collapsing. */
+  collapseend: Event;
+  /** The expandable started expanding. */
+  expandbegin: Event;
+  /** The expandable finshed expanding. */
+  expandend: Event;
+}
+```
+
+## Slots
+
+- content: The content within the expandable.
+- header: The header content for the expandable.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-expandable&gt;
+  &lt;h3 slot=&quot;header&quot;&gt;Section header&lt;/h3&gt;
+  &lt;p slot=&quot;content&quot;&gt;Expandable section content&lt;/p&gt;
+&lt;/cfpb-expandable&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Expanded</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-expandable open&gt;
+  &lt;h3 slot=&quot;header&quot;&gt;Section header&lt;/h3&gt;
+  &lt;p slot=&quot;content&quot;&gt;Expandable section content&lt;/p&gt;
+&lt;/cfpb-expandable&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-icon</h2>
+      <div class="badges">
+        <label for="c-4-web-components-cfpb-icon-props" class="badge ok as-toggle">API description</label>
+        <label for="c-4-web-components-cfpb-icon-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-4-web-components-cfpb-icon-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-icon/cfpb-icon.stories.ts">web-components-cfpb-icon · ./packages/cfpb-design-system/src/elements/cfpb-icon/cfpb-icon.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-web-components-cfpb-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-web-components-cfpb-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-web-components-cfpb-icon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-icon } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbIconAttributes = {
+  /** The name of the icon, based off the SVG filename. */
+  name?: string;
+  /** Whether the icon spins, for loading and in progress states. */
+  spin?: boolean;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-icon name=&quot;approved-round&quot;&gt;&lt;/cfpb-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Spinning</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-icon name=&quot;update&quot; spin&gt;&lt;/cfpb-icon&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Colors</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`
+  &lt;cfpb-icon name=&quot;${&#39;approved-round&#39;}&quot;&gt;&lt;/cfpb-icon&gt;
+  &lt;cfpb-icon
+    name=&quot;${&#39;approved-round&#39;}&quot;
+    style=&quot;--icon-color: var(--gray)&quot;
+  &gt;&lt;/cfpb-icon&gt;
+  &lt;cfpb-icon name=&quot;${&#39;approved-round&#39;}&quot; style=&quot;--icon-color: var(--red)&quot;&gt;&lt;/cfpb-icon&gt;
+  &lt;cfpb-icon
+    name=&quot;${&#39;approved-round&#39;}&quot;
+    style=&quot;--icon-color: var(--gold)&quot;
+  &gt;&lt;/cfpb-icon&gt;
+  &lt;cfpb-icon
+    name=&quot;${&#39;approved-round&#39;}&quot;
+    style=&quot;--icon-color: var(--green)&quot;
+  &gt;&lt;/cfpb-icon&gt;
+`</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Inherits Color From Parent</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`
+  &lt;span style=&quot;color: var(--pacific)&quot;&gt;
+    &lt;cfpb-icon name=&quot;${&#39;approved-round&#39;}&quot;&gt;&lt;/cfpb-icon&gt;
+    Text and icon share one color.
+  &lt;/span&gt;
+`</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-label"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-label">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-label</h2>
+      <div class="badges">
+        <label for="c-5-web-components-cfpb-label-props" class="badge ok as-toggle">API description</label>
+        <label for="c-5-web-components-cfpb-label-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-5-web-components-cfpb-label-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-label/cfpb-label.stories.ts">web-components-cfpb-label · ./packages/cfpb-design-system/src/elements/cfpb-label/cfpb-label.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-web-components-cfpb-label-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-web-components-cfpb-label-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-web-components-cfpb-label-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-label } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbLabelAttributes = {
+  /** Whether this has block or inline helper text. */
+  block?: boolean = false;
+  /** Associate the label with an ID elsewhere. */
+  for?: string = &#39;&#39;;
+}
+```
+
+## Slots
+
+- helper: The content for the label helper text.
+- label: The content for the label text.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-label&gt;
+  &lt;div slot=&quot;label&quot;&gt;Email address&lt;/div&gt;
+  &lt;div slot=&quot;helper&quot;&gt;We will only use this to reply to you.&lt;/div&gt;
+&lt;/cfpb-label&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Block Helper</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-label block&gt;
+  &lt;div slot=&quot;label&quot;&gt;Email address&lt;/div&gt;
+  &lt;div slot=&quot;helper&quot;&gt;We will only use this to reply to you.&lt;/div&gt;
+&lt;/cfpb-label&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Label Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-label&gt;
+  &lt;div slot=&quot;label&quot;&gt;Email address&lt;/div&gt;
+&lt;/cfpb-label&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">For A Control</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-label for=&quot;email-input&quot;&gt;
+  &lt;div slot=&quot;label&quot;&gt;Email address&lt;/div&gt;
+  &lt;div slot=&quot;helper&quot;&gt;We will only use this to reply to you.&lt;/div&gt;
+&lt;/cfpb-label&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-link"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-link">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-link</h2>
+      <div class="badges">
+        <label for="c-6-web-components-cfpb-link-props" class="badge ok as-toggle">API description</label>
+        <label for="c-6-web-components-cfpb-link-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-6-web-components-cfpb-link-stories" class="badge ok as-toggle">9 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-link/cfpb-link.stories.ts">web-components-cfpb-link · ./packages/cfpb-design-system/src/elements/cfpb-link/cfpb-link.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-web-components-cfpb-link-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-web-components-cfpb-link-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-web-components-cfpb-link-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-link } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbLinkAttributes = {
+  /** Color of the link. Taks `dark`. */
+  &#39;color-theme&#39;?: string; // property: colorTheme
+  /** Whether the link is an inline link. */
+  inline?: boolean;
+  /** The type of link it is. EG external, download, etc. */
+  &#39;link-variant&#39;?: string; // property: linkVariant
+  /** The attr on the slotted link. */
+  linkAttributes?: object = {};
+  /** Text of the slotted link. */
+  linkText?: string = &#39;&#39;;
+  /** Removes the top border on mobile. */
+  &#39;no-top-border&#39;?: boolean; // property: noTopBorder
+  /** Removes the underline except when hovering. */
+  &#39;no-underline&#39;?: boolean; // property: noUnderline
+  /** The size of the link EG h4. When omitted its the normal size. */
+  size?: string;
+}
+```
+
+## Methods
+
+```
+export type CfpbLinkMethods = {
+  renderLink(): TemplateResult&lt;1&gt;;
+}
+```
+
+## Slots
+
+- default: Slot for the link text.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link&gt;
+  &lt;a href=&quot;#&quot;&gt;Learn more about mortgages&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">External</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link link-variant=&quot;external&quot;&gt;
+  &lt;a href=&quot;#&quot;&gt;Visit an external site&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Download</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link link-variant=&quot;download&quot;&gt;
+  &lt;a href=&quot;#&quot;&gt;Download the report&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Nav Right</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link link-variant=&quot;nav-right&quot;&gt;
+  &lt;a href=&quot;#&quot;&gt;Next page&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Nav Left</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link link-variant=&quot;nav-left&quot;&gt;
+  &lt;a href=&quot;#&quot;&gt;Previous page&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Line</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link inline&gt;
+  &lt;a href=&quot;#&quot;&gt;an inline link&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Heading Sized</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link size=&quot;h4&quot; color-theme=&quot;dark&quot; no-underline&gt;
+  &lt;a href=&quot;#&quot;&gt;Paying for college&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Adjacent Links</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>html`
+  &lt;cfpb-link&gt;&lt;a href=&quot;#&quot;&gt;Mortgages&lt;/a&gt;&lt;/cfpb-link&gt;
+  &lt;cfpb-link&gt;&lt;a href=&quot;#&quot;&gt;Credit cards&lt;/a&gt;&lt;/cfpb-link&gt;
+  &lt;cfpb-link&gt;&lt;a href=&quot;#&quot;&gt;Student loads&lt;/a&gt;&lt;/cfpb-link&gt;
+`</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Top Border</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-link no-top-border&gt;
+  &lt;a href=&quot;#&quot;&gt;Mortgages&lt;/a&gt;
+&lt;/cfpb-link&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-list-item"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-list-item">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-list-item</h2>
+      <div class="badges">
+        <label for="c-7-web-components-cfpb-list-item-props" class="badge ok as-toggle">API description</label>
+        <label for="c-7-web-components-cfpb-list-item-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-7-web-components-cfpb-list-item-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-list-item/cfpb-list-item.stories.ts">web-components-cfpb-list-item · ./packages/cfpb-design-system/src/elements/cfpb-list-item/cfpb-list-item.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-web-components-cfpb-list-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-web-components-cfpb-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-web-components-cfpb-list-item-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-list-item } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Slots
+
+- default: The content for the list item.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-list-item&gt;List item content&lt;/cfpb-list-item&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Markup</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-list-item&gt;
+  &lt;cfpb-link&gt;
+    &lt;a href=&quot;#&quot;&gt;A link inside a list item&lt;/a&gt;
+  &lt;/cfpb-link&gt;
+&lt;/cfpb-list-item&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-tag-filter"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-tag-filter">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-tag-filter</h2>
+      <div class="badges">
+        <label for="c-8-web-components-cfpb-tag-filter-props" class="badge ok as-toggle">API description</label>
+        <label for="c-8-web-components-cfpb-tag-filter-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-8-web-components-cfpb-tag-filter-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-tag-filter/cfpb-tag-filter.stories.ts">web-components-cfpb-tag-filter · ./packages/cfpb-design-system/src/elements/cfpb-tag-filter/cfpb-tag-filter.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-web-components-cfpb-tag-filter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-web-components-cfpb-tag-filter-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-web-components-cfpb-tag-filter-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-tag-filter } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbTagFilterAttributes = {
+  /** Associate the label with an ID elsewhere. */
+  for?: string = &#39;&#39;;
+  value?: string = &#39;&#39;;
+}
+```
+
+## Events
+
+```
+export type CfpbTagFilterEvents = {
+  &#39;item-click&#39;: CustomEvent;
+}
+```
+
+## Methods
+
+```
+export type CfpbTagFilterMethods = {
+  focus(): Promise&lt;void&gt;;
+}
+```
+
+## Slots
+
+- default: The content for the filter tag.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-tag-filter&gt;Tag label&lt;/cfpb-tag-filter&gt;
+&lt;script&gt;
+  {
+    const host = document.currentScript.previousElementSibling;
+    host.addEventListener(&#39;item-click&#39;, () =&gt; {});
+  }
+&lt;/script&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="web-components-cfpb-tagline"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="cfpb-tagline">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> cfpb-tagline</h2>
+      <div class="badges">
+        <label for="c-9-web-components-cfpb-tagline-props" class="badge ok as-toggle">API description</label>
+        <label for="c-9-web-components-cfpb-tagline-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-9-web-components-cfpb-tagline-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/cfpb-design-system/src/elements/cfpb-tagline/cfpb-tagline.stories.ts">web-components-cfpb-tagline · ./packages/cfpb-design-system/src/elements/cfpb-tagline/cfpb-tagline.stories.ts</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-9-web-components-cfpb-tagline-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-web-components-cfpb-tagline-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-web-components-cfpb-tagline-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { cfpb-tagline } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">web-components</span>
+            </div>
+            <pre><code>## Attributes
+
+```
+export type CfpbTaglineAttributes = {
+  /** Whether to use the larger tagline appearance. */
+  islarge?: boolean = false; // property: isLarge
+}
+```
+
+## Slots
+
+- default: The main content for the tagline.</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-tagline&gt;
+  An official website of the United States government.
+&lt;/cfpb-tagline&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Large</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;cfpb-tagline islarge&gt;
+  An official website of the United States government.
+&lt;/cfpb-tagline&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    
+    
+    
+  </div>
+</main>
+</body>
+</html>  

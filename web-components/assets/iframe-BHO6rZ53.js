@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BEZ-N2q2.js";e();

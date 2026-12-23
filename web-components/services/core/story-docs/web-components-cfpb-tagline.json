@@ -8,9 +8,9 @@
         "web-components-cfpb-tagline--default": {
           "id": "web-components-cfpb-tagline--default",
           "name": "Default",
-          "snippet": "<cfpb-tagline>\n  An official website of the United States government.\n</cfpb-tagline>",
+          "snippet": "html`<cfpb-tagline>\n  An official website of the United States government.\n</cfpb-tagline>`",
           "template": [
-            "<cfpb-tagline",
+            "html`<cfpb-tagline",
             {
               "kind": "attr",
               "arg": "islarge",
@@ -26,15 +26,15 @@
               "text": "\n  An official website of the United States government.",
               "space": "\n  "
             },
-            "\n</cfpb-tagline>"
+            "\n</cfpb-tagline>`"
           ]
         },
         "web-components-cfpb-tagline--large": {
           "id": "web-components-cfpb-tagline--large",
           "name": "Large",
-          "snippet": "<cfpb-tagline islarge>\n  An official website of the United States government.\n</cfpb-tagline>",
+          "snippet": "html`<cfpb-tagline islarge>\n  An official website of the United States government.\n</cfpb-tagline>`",
           "template": [
-            "<cfpb-tagline",
+            "html`<cfpb-tagline",
             {
               "kind": "attr",
               "arg": "islarge",
@@ -50,7 +50,7 @@
               "text": "\n  An official website of the United States government.",
               "space": "\n  "
             },
-            "\n</cfpb-tagline>"
+            "\n</cfpb-tagline>`"
           ]
         }
       }

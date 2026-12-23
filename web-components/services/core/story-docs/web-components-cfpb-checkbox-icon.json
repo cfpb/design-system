@@ -8,9 +8,9 @@
         "web-components-cfpb-checkbox-icon--unchecked": {
           "id": "web-components-cfpb-checkbox-icon--unchecked",
           "name": "Unchecked",
-          "snippet": "<cfpb-checkbox-icon></cfpb-checkbox-icon>",
+          "snippet": "html`<cfpb-checkbox-icon></cfpb-checkbox-icon>`",
           "template": [
-            "<cfpb-checkbox-icon",
+            "html`<cfpb-checkbox-icon",
             {
               "kind": "attr",
               "arg": "borderless",
@@ -39,15 +39,15 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-checkbox-icon>"
+            "></cfpb-checkbox-icon>`"
           ]
         },
         "web-components-cfpb-checkbox-icon--checked": {
           "id": "web-components-cfpb-checkbox-icon--checked",
           "name": "Checked",
-          "snippet": "<cfpb-checkbox-icon checked></cfpb-checkbox-icon>",
+          "snippet": "html`<cfpb-checkbox-icon checked></cfpb-checkbox-icon>`",
           "template": [
-            "<cfpb-checkbox-icon",
+            "html`<cfpb-checkbox-icon",
             {
               "kind": "attr",
               "arg": "checked",
@@ -76,15 +76,15 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-checkbox-icon>"
+            "></cfpb-checkbox-icon>`"
           ]
         },
         "web-components-cfpb-checkbox-icon--borderless": {
           "id": "web-components-cfpb-checkbox-icon--borderless",
           "name": "Borderless",
-          "snippet": "<cfpb-checkbox-icon checked borderless></cfpb-checkbox-icon>",
+          "snippet": "html`<cfpb-checkbox-icon checked borderless></cfpb-checkbox-icon>`",
           "template": [
-            "<cfpb-checkbox-icon",
+            "html`<cfpb-checkbox-icon",
             {
               "kind": "attr",
               "arg": "checked",
@@ -113,15 +113,15 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-checkbox-icon>"
+            "></cfpb-checkbox-icon>`"
           ]
         },
         "web-components-cfpb-checkbox-icon--disabled": {
           "id": "web-components-cfpb-checkbox-icon--disabled",
           "name": "Disabled",
-          "snippet": "<cfpb-checkbox-icon disabled></cfpb-checkbox-icon>",
+          "snippet": "html`<cfpb-checkbox-icon disabled></cfpb-checkbox-icon>`",
           "template": [
-            "<cfpb-checkbox-icon",
+            "html`<cfpb-checkbox-icon",
             {
               "kind": "attr",
               "arg": "disabled",
@@ -150,15 +150,15 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-checkbox-icon>"
+            "></cfpb-checkbox-icon>`"
           ]
         },
         "web-components-cfpb-checkbox-icon--validation-error": {
           "id": "web-components-cfpb-checkbox-icon--validation-error",
           "name": "Validation Error",
-          "snippet": "<cfpb-checkbox-icon validation=\"error\"></cfpb-checkbox-icon>",
+          "snippet": "html`<cfpb-checkbox-icon validation=\"error\"></cfpb-checkbox-icon>`",
           "template": [
-            "<cfpb-checkbox-icon",
+            "html`<cfpb-checkbox-icon",
             {
               "kind": "attr",
               "arg": "validation",
@@ -187,15 +187,15 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-checkbox-icon>"
+            "></cfpb-checkbox-icon>`"
           ]
         },
         "web-components-cfpb-checkbox-icon--validation-warning": {
           "id": "web-components-cfpb-checkbox-icon--validation-warning",
           "name": "Validation Warning",
-          "snippet": "<cfpb-checkbox-icon validation=\"warning\"></cfpb-checkbox-icon>",
+          "snippet": "html`<cfpb-checkbox-icon validation=\"warning\"></cfpb-checkbox-icon>`",
           "template": [
-            "<cfpb-checkbox-icon",
+            "html`<cfpb-checkbox-icon",
             {
               "kind": "attr",
               "arg": "validation",
@@ -224,15 +224,15 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-checkbox-icon>"
+            "></cfpb-checkbox-icon>`"
           ]
         },
         "web-components-cfpb-checkbox-icon--validation-success": {
           "id": "web-components-cfpb-checkbox-icon--validation-success",
           "name": "Validation Success",
-          "snippet": "<cfpb-checkbox-icon validation=\"success\"></cfpb-checkbox-icon>",
+          "snippet": "html`<cfpb-checkbox-icon validation=\"success\"></cfpb-checkbox-icon>`",
           "template": [
-            "<cfpb-checkbox-icon",
+            "html`<cfpb-checkbox-icon",
             {
               "kind": "attr",
               "arg": "validation",
@@ -261,7 +261,7 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-checkbox-icon>"
+            "></cfpb-checkbox-icon>`"
           ]
         }
       }

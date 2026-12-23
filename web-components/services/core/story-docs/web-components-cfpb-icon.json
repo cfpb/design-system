@@ -8,9 +8,9 @@
         "web-components-cfpb-icon--default": {
           "id": "web-components-cfpb-icon--default",
           "name": "Default",
-          "snippet": "<cfpb-icon name=\"approved-round\"></cfpb-icon>",
+          "snippet": "html`<cfpb-icon name=\"approved-round\"></cfpb-icon>`",
           "template": [
-            "<cfpb-icon",
+            "html`<cfpb-icon",
             {
               "kind": "attr",
               "arg": "name",
@@ -25,15 +25,15 @@
               "text": "",
               "space": " "
             },
-            "></cfpb-icon>"
+            "></cfpb-icon>`"
           ]
         },
         "web-components-cfpb-icon--spinning": {
           "id": "web-components-cfpb-icon--spinning",
           "name": "Spinning",
-          "snippet": "<cfpb-icon name=\"update\" spin></cfpb-icon>",
+          "snippet": "html`<cfpb-icon name=\"update\" spin></cfpb-icon>`",
           "template": [
-            "<cfpb-icon",
+            "html`<cfpb-icon",
             {
               "kind": "attr",
               "arg": "name",
@@ -48,7 +48,7 @@
               "text": " spin",
               "space": " "
             },
-            "></cfpb-icon>"
+            "></cfpb-icon>`"
           ]
         },
         "web-components-cfpb-icon--colors": {

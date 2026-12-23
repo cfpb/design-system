@@ -8,9 +8,9 @@
         "web-components-cfpb-link--default": {
           "id": "web-components-cfpb-link--default",
           "name": "Default",
-          "snippet": "<cfpb-link>\n  <a href=\"#\">Learn more about mortgages</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link>\n  <a href=\"#\">Learn more about mortgages</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "colorTheme",
@@ -79,15 +79,15 @@
               "text": "\n  <a href=\"#\">Learn more about mortgages</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         },
         "web-components-cfpb-link--external": {
           "id": "web-components-cfpb-link--external",
           "name": "External",
-          "snippet": "<cfpb-link link-variant=\"external\">\n  <a href=\"#\">Visit an external site</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link link-variant=\"external\">\n  <a href=\"#\">Visit an external site</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "link-variant",
@@ -155,15 +155,15 @@
               "text": "\n  <a href=\"#\">Visit an external site</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         },
         "web-components-cfpb-link--download": {
           "id": "web-components-cfpb-link--download",
           "name": "Download",
-          "snippet": "<cfpb-link link-variant=\"download\">\n  <a href=\"#\">Download the report</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link link-variant=\"download\">\n  <a href=\"#\">Download the report</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "link-variant",
@@ -231,15 +231,15 @@
               "text": "\n  <a href=\"#\">Download the report</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         },
         "web-components-cfpb-link--nav-right": {
           "id": "web-components-cfpb-link--nav-right",
           "name": "Nav Right",
-          "snippet": "<cfpb-link link-variant=\"nav-right\">\n  <a href=\"#\">Next page</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link link-variant=\"nav-right\">\n  <a href=\"#\">Next page</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "link-variant",
@@ -307,15 +307,15 @@
               "text": "\n  <a href=\"#\">Next page</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         },
         "web-components-cfpb-link--nav-left": {
           "id": "web-components-cfpb-link--nav-left",
           "name": "Nav Left",
-          "snippet": "<cfpb-link link-variant=\"nav-left\">\n  <a href=\"#\">Previous page</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link link-variant=\"nav-left\">\n  <a href=\"#\">Previous page</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "link-variant",
@@ -383,15 +383,15 @@
               "text": "\n  <a href=\"#\">Previous page</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         },
         "web-components-cfpb-link--in-line": {
           "id": "web-components-cfpb-link--in-line",
           "name": "In Line",
-          "snippet": "<cfpb-link inline>\n  <a href=\"#\">an inline link</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link inline>\n  <a href=\"#\">an inline link</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "inline",
@@ -460,15 +460,15 @@
               "text": "\n  <a href=\"#\">an inline link</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         },
         "web-components-cfpb-link--heading-sized": {
           "id": "web-components-cfpb-link--heading-sized",
           "name": "Heading Sized",
-          "snippet": "<cfpb-link size=\"h4\" color-theme=\"dark\" no-underline>\n  <a href=\"#\">Paying for college</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link size=\"h4\" color-theme=\"dark\" no-underline>\n  <a href=\"#\">Paying for college</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "size",
@@ -535,7 +535,7 @@
               "text": "\n  <a href=\"#\">Paying for college</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         },
         "web-components-cfpb-link--adjacent-links": {
@@ -549,9 +549,9 @@
         "web-components-cfpb-link--no-top-border": {
           "id": "web-components-cfpb-link--no-top-border",
           "name": "No Top Border",
-          "snippet": "<cfpb-link no-top-border>\n  <a href=\"#\">Mortgages</a>\n</cfpb-link>",
+          "snippet": "html`<cfpb-link no-top-border>\n  <a href=\"#\">Mortgages</a>\n</cfpb-link>`",
           "template": [
-            "<cfpb-link",
+            "html`<cfpb-link",
             {
               "kind": "attr",
               "arg": "no-top-border",
@@ -619,7 +619,7 @@
               "text": "\n  <a href=\"#\">Mortgages</a>",
               "space": "\n  "
             },
-            "\n</cfpb-link>"
+            "\n</cfpb-link>`"
           ]
         }
       }

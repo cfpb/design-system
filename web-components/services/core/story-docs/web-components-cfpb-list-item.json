@@ -8,24 +8,24 @@
         "web-components-cfpb-list-item--default": {
           "id": "web-components-cfpb-list-item--default",
           "name": "Default",
-          "snippet": "<cfpb-list-item>List item content</cfpb-list-item>",
+          "snippet": "html`<cfpb-list-item>List item content</cfpb-list-item>`",
           "template": [
-            "<cfpb-list-item>",
+            "html`<cfpb-list-item>",
             {
               "kind": "slot",
               "arg": "default-slot",
               "name": "default",
               "text": "List item content"
             },
-            "</cfpb-list-item>"
+            "</cfpb-list-item>`"
           ]
         },
         "web-components-cfpb-list-item--with-markup": {
           "id": "web-components-cfpb-list-item--with-markup",
           "name": "With Markup",
-          "snippet": "<cfpb-list-item>\n  <cfpb-link>\n    <a href=\"#\">A link inside a list item</a>\n  </cfpb-link>\n</cfpb-list-item>",
+          "snippet": "html`<cfpb-list-item>\n  <cfpb-link>\n    <a href=\"#\">A link inside a list item</a>\n  </cfpb-link>\n</cfpb-list-item>`",
           "template": [
-            "<cfpb-list-item>",
+            "html`<cfpb-list-item>",
             {
               "kind": "slot",
               "arg": "default-slot",
@@ -33,7 +33,7 @@
               "text": "\n  <cfpb-link>\n    <a href=\"#\">A link inside a list item</a>\n  </cfpb-link>",
               "space": "\n  "
             },
-            "\n</cfpb-list-item>"
+            "\n</cfpb-list-item>`"
           ]
         }
       }

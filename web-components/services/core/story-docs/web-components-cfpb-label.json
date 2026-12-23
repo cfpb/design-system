@@ -8,9 +8,9 @@
         "web-components-cfpb-label--default": {
           "id": "web-components-cfpb-label--default",
           "name": "Default",
-          "snippet": "<cfpb-label>\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>",
+          "snippet": "html`<cfpb-label>\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>`",
           "template": [
-            "<cfpb-label",
+            "html`<cfpb-label",
             {
               "kind": "attr",
               "arg": "block",
@@ -40,15 +40,15 @@
               "text": "\n  <div slot=\"helper\">We will only use this to reply to you.</div>",
               "space": "\n  "
             },
-            "\n</cfpb-label>"
+            "\n</cfpb-label>`"
           ]
         },
         "web-components-cfpb-label--block-helper": {
           "id": "web-components-cfpb-label--block-helper",
           "name": "Block Helper",
-          "snippet": "<cfpb-label block>\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>",
+          "snippet": "html`<cfpb-label block>\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>`",
           "template": [
-            "<cfpb-label",
+            "html`<cfpb-label",
             {
               "kind": "attr",
               "arg": "block",
@@ -78,15 +78,15 @@
               "text": "\n  <div slot=\"helper\">We will only use this to reply to you.</div>",
               "space": "\n  "
             },
-            "\n</cfpb-label>"
+            "\n</cfpb-label>`"
           ]
         },
         "web-components-cfpb-label--label-only": {
           "id": "web-components-cfpb-label--label-only",
           "name": "Label Only",
-          "snippet": "<cfpb-label>\n  <div slot=\"label\">Email address</div>\n</cfpb-label>",
+          "snippet": "html`<cfpb-label>\n  <div slot=\"label\">Email address</div>\n</cfpb-label>`",
           "template": [
-            "<cfpb-label",
+            "html`<cfpb-label",
             {
               "kind": "attr",
               "arg": "block",
@@ -116,15 +116,15 @@
               "text": "",
               "space": "\n  "
             },
-            "\n</cfpb-label>"
+            "\n</cfpb-label>`"
           ]
         },
         "web-components-cfpb-label--for-a-control": {
           "id": "web-components-cfpb-label--for-a-control",
           "name": "For A Control",
-          "snippet": "<cfpb-label for=\"email-input\">\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>",
+          "snippet": "html`<cfpb-label for=\"email-input\">\n  <div slot=\"label\">Email address</div>\n  <div slot=\"helper\">We will only use this to reply to you.</div>\n</cfpb-label>`",
           "template": [
-            "<cfpb-label",
+            "html`<cfpb-label",
             {
               "kind": "attr",
               "arg": "for",
@@ -154,7 +154,7 @@
               "text": "\n  <div slot=\"helper\">We will only use this to reply to you.</div>",
               "space": "\n  "
             },
-            "\n</cfpb-label>"
+            "\n</cfpb-label>`"
           ]
         }
       }

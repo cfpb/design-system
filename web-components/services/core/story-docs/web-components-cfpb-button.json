@@ -8,9 +8,9 @@
         "web-components-cfpb-button--primary": {
           "id": "web-components-cfpb-button--primary",
           "name": "Primary",
-          "snippet": "<cfpb-button variant=\"primary\">Button label</cfpb-button>",
+          "snippet": "html`<cfpb-button variant=\"primary\">Button label</cfpb-button>`",
           "template": [
-            "<cfpb-button",
+            "html`<cfpb-button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -103,6 +103,12 @@
               "text": "",
               "space": " "
             },
+            {
+              "kind": "prop",
+              "arg": "dividerColorVar",
+              "text": "",
+              "space": " "
+            },
             ">",
             {
               "kind": "slot",
@@ -110,28 +116,15 @@
               "name": "default",
               "text": "Button label"
             },
-            "</cfpb-button>",
-            {
-              "kind": "props",
-              "spread": true,
-              "properties": [
-                {
-                  "arg": "dividerColorVar",
-                  "name": "dividerColorVar",
-                  "tag": "cfpb-button"
-                }
-              ],
-              "text": "",
-              "space": "\n"
-            }
+            "</cfpb-button>`"
           ]
         },
         "web-components-cfpb-button--secondary": {
           "id": "web-components-cfpb-button--secondary",
           "name": "Secondary",
-          "snippet": "<cfpb-button variant=\"secondary\">Button label</cfpb-button>",
+          "snippet": "html`<cfpb-button variant=\"secondary\">Button label</cfpb-button>`",
           "template": [
-            "<cfpb-button",
+            "html`<cfpb-button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -224,6 +217,12 @@
               "text": "",
               "space": " "
             },
+            {
+              "kind": "prop",
+              "arg": "dividerColorVar",
+              "text": "",
+              "space": " "
+            },
             ">",
             {
               "kind": "slot",
@@ -231,28 +230,15 @@
               "name": "default",
               "text": "Button label"
             },
-            "</cfpb-button>",
-            {
-              "kind": "props",
-              "spread": true,
-              "properties": [
-                {
-                  "arg": "dividerColorVar",
-                  "name": "dividerColorVar",
-                  "tag": "cfpb-button"
-                }
-              ],
-              "text": "",
-              "space": "\n"
-            }
+            "</cfpb-button>`"
           ]
         },
         "web-components-cfpb-button--warning": {
           "id": "web-components-cfpb-button--warning",
           "name": "Warning",
-          "snippet": "<cfpb-button variant=\"warning\">Button label</cfpb-button>",
+          "snippet": "html`<cfpb-button variant=\"warning\">Button label</cfpb-button>`",
           "template": [
-            "<cfpb-button",
+            "html`<cfpb-button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -345,6 +331,12 @@
               "text": "",
               "space": " "
             },
+            {
+              "kind": "prop",
+              "arg": "dividerColorVar",
+              "text": "",
+              "space": " "
+            },
             ">",
             {
               "kind": "slot",
@@ -352,28 +344,15 @@
               "name": "default",
               "text": "Button label"
             },
-            "</cfpb-button>",
-            {
-              "kind": "props",
-              "spread": true,
-              "properties": [
-                {
-                  "arg": "dividerColorVar",
-                  "name": "dividerColorVar",
-                  "tag": "cfpb-button"
-                }
-              ],
-              "text": "",
-              "space": "\n"
-            }
+            "</cfpb-button>`"
           ]
         },
         "web-components-cfpb-button--disabled": {
           "id": "web-components-cfpb-button--disabled",
           "name": "Disabled",
-          "snippet": "<cfpb-button variant=\"primary\" disabled>Button label</cfpb-button>",
+          "snippet": "html`<cfpb-button variant=\"primary\" disabled>Button label</cfpb-button>`",
           "template": [
-            "<cfpb-button",
+            "html`<cfpb-button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -466,6 +445,12 @@
               "text": "",
               "space": " "
             },
+            {
+              "kind": "prop",
+              "arg": "dividerColorVar",
+              "text": "",
+              "space": " "
+            },
             ">",
             {
               "kind": "slot",
@@ -473,28 +458,15 @@
               "name": "default",
               "text": "Button label"
             },
-            "</cfpb-button>",
-            {
-              "kind": "props",
-              "spread": true,
-              "properties": [
-                {
-                  "arg": "dividerColorVar",
-                  "name": "dividerColorVar",
-                  "tag": "cfpb-button"
-                }
-              ],
-              "text": "",
-              "space": "\n"
-            }
+            "</cfpb-button>`"
           ]
         },
         "web-components-cfpb-button--as-link": {
           "id": "web-components-cfpb-button--as-link",
           "name": "As Link",
-          "snippet": "<cfpb-button variant=\"primary\" href=\"#\" style-as-link>Button label</cfpb-button>",
+          "snippet": "html`<cfpb-button variant=\"primary\" href=\"#\" style-as-link>Button label</cfpb-button>`",
           "template": [
-            "<cfpb-button",
+            "html`<cfpb-button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -586,6 +558,12 @@
               "text": "",
               "space": " "
             },
+            {
+              "kind": "prop",
+              "arg": "dividerColorVar",
+              "text": "",
+              "space": " "
+            },
             ">",
             {
               "kind": "slot",
@@ -593,28 +571,15 @@
               "name": "default",
               "text": "Button label"
             },
-            "</cfpb-button>",
-            {
-              "kind": "props",
-              "spread": true,
-              "properties": [
-                {
-                  "arg": "dividerColorVar",
-                  "name": "dividerColorVar",
-                  "tag": "cfpb-button"
-                }
-              ],
-              "text": "",
-              "space": "\n"
-            }
+            "</cfpb-button>`"
           ]
         },
         "web-components-cfpb-button--with-icon": {
           "id": "web-components-cfpb-button--with-icon",
           "name": "With Icon",
-          "snippet": "<cfpb-button variant=\"primary\" icon-right=\"download\">Button label</cfpb-button>",
+          "snippet": "html`<cfpb-button variant=\"primary\" icon-right=\"download\">Button label</cfpb-button>`",
           "template": [
-            "<cfpb-button",
+            "html`<cfpb-button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -706,6 +671,12 @@
               "text": "",
               "space": " "
             },
+            {
+              "kind": "prop",
+              "arg": "dividerColorVar",
+              "text": "",
+              "space": " "
+            },
             ">",
             {
               "kind": "slot",
@@ -713,28 +684,15 @@
               "name": "default",
               "text": "Button label"
             },
-            "</cfpb-button>",
-            {
-              "kind": "props",
-              "spread": true,
-              "properties": [
-                {
-                  "arg": "dividerColorVar",
-                  "name": "dividerColorVar",
-                  "tag": "cfpb-button"
-                }
-              ],
-              "text": "",
-              "space": "\n"
-            }
+            "</cfpb-button>`"
           ]
         },
         "web-components-cfpb-button--with-spinning-icon": {
           "id": "web-components-cfpb-button--with-spinning-icon",
           "name": "With Spinning Icon",
-          "snippet": "<cfpb-button variant=\"primary\" icon-left=\"update\" icon-left-spin>\n  Button label\n</cfpb-button>",
+          "snippet": "html`<cfpb-button variant=\"primary\" icon-left=\"update\" icon-left-spin>\n  Button label\n</cfpb-button>`",
           "template": [
-            "<cfpb-button",
+            "html`<cfpb-button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -825,6 +783,12 @@
               "text": "",
               "space": " "
             },
+            {
+              "kind": "prop",
+              "arg": "dividerColorVar",
+              "text": "",
+              "space": " "
+            },
             ">",
             {
               "kind": "slot",
@@ -833,20 +797,7 @@
               "text": "\n  Button label",
               "space": "\n  "
             },
-            "\n</cfpb-button>",
-            {
-              "kind": "props",
-              "spread": true,
-              "properties": [
-                {
-                  "arg": "dividerColorVar",
-                  "name": "dividerColorVar",
-                  "tag": "cfpb-button"
-                }
-              ],
-              "text": "",
-              "space": "\n"
-            }
+            "\n</cfpb-button>`"
           ]
         }
       }

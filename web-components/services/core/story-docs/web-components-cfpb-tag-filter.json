@@ -8,9 +8,9 @@
         "web-components-cfpb-tag-filter--default": {
           "id": "web-components-cfpb-tag-filter--default",
           "name": "Default",
-          "snippet": "<cfpb-tag-filter>Tag label</cfpb-tag-filter>\n<script>\n  {\n    const host = document.currentScript.previousElementSibling;\n    host.addEventListener('item-click', () => {});\n  }\n</script>",
+          "snippet": "html`<cfpb-tag-filter @item-click=${fn()}>Tag label</cfpb-tag-filter>`",
           "template": [
-            "<cfpb-tag-filter",
+            "html`<cfpb-tag-filter @item-click=${fn()}",
             {
               "kind": "attr",
               "arg": "for",
@@ -32,7 +32,7 @@
               "name": "default",
               "text": "Tag label"
             },
-            "</cfpb-tag-filter>\n<script>\n  {\n    const host = document.currentScript.previousElementSibling;\n    host.addEventListener('item-click', () => {});\n  }\n</script>"
+            "</cfpb-tag-filter>`"
           ]
         }
       }

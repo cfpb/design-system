@@ -3,9 +3,9 @@ import { $ as Select, $t as useGlobalTypes, Cr as STORY_ARGS_UPDATED, Er as UPDA
 import { _ as isEqual, h as init_predicate } from "./runtime-BlZXKO33.js";
 import { c as dedent, l as init_esm } from "./runtime-C7zpceWe.js";
 import { u as init_import } from "./runtime-Dhwnf8m5.js";
-import { i as init_TourGuide, r as TourGuide } from "./runtime-vD34aC-F.js";
-import { l as StatusTypeIdMismatchError$2, u as init_manager_errors } from "./runtime-DYfDLpyB.js";
-import { a as LocationMonitor, o as init_useLocation } from "./runtime-DwocPvBG.js";
+import { i as init_TourGuide, r as TourGuide } from "./runtime-C3gtY0kj.js";
+import { l as StatusTypeIdMismatchError$2, u as init_manager_errors } from "./runtime-CY_Mb0mH.js";
+import { a as LocationMonitor, o as init_useLocation } from "./runtime-B1uCQKyq.js";
 import { In as $a46cf152bb926da5$export$a9b970dcc4ae71a9, Ln as $a46cf152bb926da5$export$d10ae4f68404609a } from "./runtime-DY86AMLC.js";
 import { a as ADDON_ONBOARDING_CHANNEL, c as init_constants$2, i as ADDON_ID$1, n as STORYBOOK_ADDON_TEST_CHANNEL, o as init_constants$3, r as init_constants$4 } from "./runtime-DKIfMJD7.js";
 import { a as init_shared } from "./runtime-BNXwvEa9.js";
@@ -1457,7 +1457,7 @@ export default {
 					label: "Install Vitest addon",
 					afterCompletion: "unavailable",
 					available: () => !!globalThis.STORYBOOK_FRAMEWORK && SUPPORTED_FRAMEWORKS.includes(globalThis.STORYBOOK_FRAMEWORK),
-					criteria: "@storybook/addon-vitest registered in .storybook/main.js|ts",
+					criteria: "@storybook/addon-vitest registered in .storybook/main.js|mjs|ts",
 					subscribe: ({ done }) => {
 						if (addons.experimental_getRegisteredAddons().includes("storybook/test")) done();
 					},
@@ -1594,7 +1594,7 @@ export const Disabled: Story = {
 					id: "installA11y",
 					label: "Install Accessibility addon",
 					afterCompletion: "unavailable",
-					criteria: "@storybook/addon-a11y registered in .storybook/main.js|ts",
+					criteria: "@storybook/addon-a11y registered in .storybook/main.js|mjs|ts",
 					subscribe: ({ done }) => {
 						if (addons.experimental_getRegisteredAddons().includes("storybook/a11y")) done();
 					},
@@ -1640,7 +1640,7 @@ export const Disabled: Story = {
 					label: "Install Visual Tests addon",
 					afterCompletion: "unavailable",
 					available: () => true,
-					criteria: "@chromatic-com/storybook registered in .storybook/main.js|ts",
+					criteria: "@chromatic-com/storybook registered in .storybook/main.js|mjs|ts",
 					subscribe: ({ done }) => {
 						if (addons.experimental_getRegisteredAddons().includes("chromaui/addon-visual-tests")) done();
 					},
@@ -1731,7 +1731,7 @@ export const Disabled: Story = {
 					id: "installDocs",
 					label: "Install Docs addon",
 					afterCompletion: "unavailable",
-					criteria: "@storybook/addon-docs registered in .storybook/main.js|ts",
+					criteria: "@storybook/addon-docs registered in .storybook/main.js|mjs|ts",
 					subscribe: ({ done }) => {
 						if (addons.experimental_getRegisteredAddons().includes("storybook/docs")) done();
 					},

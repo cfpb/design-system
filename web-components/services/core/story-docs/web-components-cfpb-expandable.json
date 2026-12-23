@@ -8,9 +8,9 @@
         "web-components-cfpb-expandable--default": {
           "id": "web-components-cfpb-expandable--default",
           "name": "Default",
-          "snippet": "<cfpb-expandable>\n  <h3 slot=\"header\">Section header</h3>\n  <p slot=\"content\">Expandable section content</p>\n</cfpb-expandable>",
+          "snippet": "html`<cfpb-expandable>\n  <h3 slot=\"header\">Section header</h3>\n  <p slot=\"content\">Expandable section content</p>\n</cfpb-expandable>`",
           "template": [
-            "<cfpb-expandable",
+            "html`<cfpb-expandable",
             {
               "kind": "attr",
               "arg": "open",
@@ -33,15 +33,15 @@
               "text": "\n  <p slot=\"content\">Expandable section content</p>",
               "space": "\n  "
             },
-            "\n</cfpb-expandable>"
+            "\n</cfpb-expandable>`"
           ]
         },
         "web-components-cfpb-expandable--expanded": {
           "id": "web-components-cfpb-expandable--expanded",
           "name": "Expanded",
-          "snippet": "<cfpb-expandable open>\n  <h3 slot=\"header\">Section header</h3>\n  <p slot=\"content\">Expandable section content</p>\n</cfpb-expandable>",
+          "snippet": "html`<cfpb-expandable open>\n  <h3 slot=\"header\">Section header</h3>\n  <p slot=\"content\">Expandable section content</p>\n</cfpb-expandable>`",
           "template": [
-            "<cfpb-expandable",
+            "html`<cfpb-expandable",
             {
               "kind": "attr",
               "arg": "open",
@@ -64,7 +64,7 @@
               "text": "\n  <p slot=\"content\">Expandable section content</p>",
               "space": "\n  "
             },
-            "\n</cfpb-expandable>"
+            "\n</cfpb-expandable>`"
           ]
         }
       }

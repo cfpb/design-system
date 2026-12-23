@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{W as t,n,r,z as i}from"./iframe-BEZ-N2q2.js";import{n as a,t as o}from"./cfpb-icon-RlsRhLQS.js";import{n as s,t as c}from"./story-helpers-Cc_0M1Sp.js";var l,u,d,f,p,m;function h(){return(h=e((()=>{i(),n(),a(),s(),o.init(),l=r.type().meta({title:`Web Components/cfpb-icon`,component:`cfpb-icon`,tags:[`autodocs`],args:{name:`approved-round`},argTypes:{name:c()}}),u=l.story(),d=l.story({args:{name:`update`,spin:!0}}),f=l.story({render:e=>t`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{W as t,n,r,z as i}from"./iframe-OFoDFLP0.js";import{n as a,t as o}from"./cfpb-icon-CWmedbMW.js";import{n as s,t as c}from"./story-helpers-mUc9yi_D.js";var l,u,d,f,p,m;function h(){return(h=e((()=>{i(),n(),a(),s(),o.init(),l=r.type().meta({title:`Web Components/cfpb-icon`,component:`cfpb-icon`,tags:[`autodocs`],args:{name:`approved-round`},argTypes:{name:c()}}),u=l.story(),d=l.story({args:{name:`update`,spin:!0}}),f=l.story({render:e=>t`
     <cfpb-icon name="${e.name}"></cfpb-icon>
     <cfpb-icon
       name="${e.name}"

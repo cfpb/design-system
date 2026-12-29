@@ -1,1 +1,1 @@
-import{a as e,c as t,i as n,n as r,p as i,r as a,t as o}from"./multiselect.js";i.init(),t.init(),i.init(),a.init(),r.init(),n.init(),e.init(),o.init();
+import{a,c as o,i,n,p as e,r,t}from"./multiselect.js";e.init(),o.init(),e.init(),r.init(),n.init(),i.init(),a.init(),t.init();

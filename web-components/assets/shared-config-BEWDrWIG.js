@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";function t(){return i}function e(n,t){globalThis.customElements.get(n)||globalThis.customElements.define(n,t)}var r,i;function a(){return(a=n((()=>{r={iconPath:`./icons/`},i={...r},Object.keys(r)})))()}export{t as n,a as r,e as t};
